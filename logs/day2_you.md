@@ -76,3 +76,39 @@ PYTHONUNBUFFERED=1 QUICK_10K=1 bash ../our_changes/run_cifar10.sh 2>&1 \
 
 1. 50k 正式 E1：`cd 03_代码/pas-official && bash ../our_changes/run_cifar10.sh` 会先跑 baseline（50k，seeds 0-49999），再跑 PAS；若只跑 E1，可临时用官方 `sample_by_pca.py` + `fid.py` 的同等参数（或把 `get_pas_list` 改为 `("no")` 的临时副本），结果另登记 E1。
 2. E2（`get_pas=yes`）：teacher trajectory（`tea_NFE=100`、`tea_seeds=0-4999`）+ `search_by_pca.py` 训练 + 采样 + FID 尚未实跑；跑前需确认 `out/coordinates/` 路径与耗时。
+
+## 5. E1 baseline 50k 正式结果（2026-12-16 晚）
+
+- 先在 `03_代码/our_changes/run_cifar10.sh` 新增 `RUN_STAGE` 开关（`baseline` / `pas` / 默认 `both`），README 同步更新；commit `20b135b feat(you): add RUN_STAGE switch to run E1 baseline and E2 PAS separately`，WSL 下 `bash -n` 通过。
+- 命令（WSL `pas` 环境）：
+
+```bash
+source ~/miniconda3/etc/profile.d/conda.sh && conda activate pas
+cd "/mnt/c/Users/youzh/Documents/机器学习/大作业/ml-final-pas/03_代码/pas-official"
+PYTHONUNBUFFERED=1 RUN_STAGE=baseline bash ../our_changes/run_cifar10.sh 2>&1 \
+  | tee -a "../results/raw_logs/E1_you_baseline_50k.log"
+```
+
+- 配置：CIFAR-10，DDIM baseline（`solver=euler`、`num_steps=11` 即 NFE=10），`get_pas=no`，`seeds=0-49999`，`batch=16`（3125 批），`PCA_num=4`，`use_xT=yes`，`schedule_type=polynomial`，`schedule_rho=7`，`max_order=3`，`CUDA_VISIBLE_DEVICES=0`；GPU 为 RTX 4060 Laptop 8GB（WSL2，torch 2.3.1+cu121，CUDA 12.1 runtime）。
+- para_name：`cifar10-euler-heun-10-yes-no-0.0001-0.0001-100-0-4999-4-polynomial-0.01-L1-3`（不带 `quick10k-` 前缀，独立于 10k 快速检查）；输出目录 `03_代码/pas-official/out/cifar10/<para_name>/`（本地保留，被 `.gitignore` 忽略）。
+- 原始日志：`results/raw_logs/E1_you_baseline_50k.log`（218,626 字节）。
+
+### 实测结果
+
+| 项 | 实测 |
+|---|---|
+| 开始 / 结束（日志） | `start 2026-12-16 18:06:24` / `end 2026-12-16 19:06:35` |
+| 总耗时 | **3611 秒（1 小时 0 分 11 秒）** |
+| 采样进度 | `3125/3125 [57:38<00:00, 1.11s/batch]` → `Done.`（采样约 3458 秒） |
+| FID 阶段 | `Calculating statistics for 50000 images...` `200/200 [02:03<00:00, 1.62batch/s]` → `Calculating FID...` |
+| **FID（官方 `fid.py`）** | **15.6841**（表按两位小数为 **15.68**） |
+| 退出码 | `RUN_RC=0` |
+| 输出图片 | **50000 个 PNG**，逐张 PIL 检查均为 32×32 RGB，异常 0；合计 **97,277,835 字节** |
+| 与原文对照 | 原文 CIFAR-10 DDIM NFE=10 50k：FID **15.69**；本次原始值 15.6841，比原文低 0.0059（两位小数 15.68 对 15.69，差 −0.01，基本一致） |
+| 警告/报错 | 仅 `sample_by_pca.py:289: DeprecationWarning: 'mode' parameter is deprecated ... Pillow 13`（无害），无其他报错 |
+
+### 登记
+
+- `04_实验与日志/实验结果汇总表.md` 的 E1 行已填入：采样 50k、Seed 0、RTX 4060 8GB、`1h0m11s（采样 57m38s）`、FID `15.68`、日志与 commit、状态 `完成`。
+- `04_实验与日志/附录C_复现日志_模板.md` 追加 12/16 一行。
+- 下一步：E2 PAS 50k（`RUN_STAGE=pas`，`get_pas=yes`，其余同 E1）。
