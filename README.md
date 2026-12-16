@@ -4,7 +4,7 @@
 
 > **论文**：Diffusion Sampling Correction via Approximately 10 Parameters（PAS），ICML 2025 主会
 >
-> **组号**：第 __ 组
+> **组号**：第 6 组
 >
 > **成员**：张建宇（组长）、曲慧怡、游政航、高旻昊、汪汝灵洁
 >
