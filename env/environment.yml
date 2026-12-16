@@ -1,0 +1,21 @@
+# 我们的复现环境模板（Windows/WSL2 + NVIDIA GPU）
+# 说明：官方仓库自带 environment.yml，优先用官方的；这个文件用于记录我们实际用的版本。
+# 跑完请把版本号补上；Mac 上不要装 pytorch-cuda，用 CPU/MPS 版。
+
+name: pas
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.9
+  - pip
+  - pytorch
+  - torchvision
+  - pytorch-cuda=12.1   # Windows/WSL2 GPU 用；Mac 请删除这一行
+  - pip:
+      - pytorch-fid
+      - scipy
+      - numpy
+      - tqdm
+      - pillow
