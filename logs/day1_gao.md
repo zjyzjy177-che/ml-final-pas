@@ -30,7 +30,7 @@
 - `env/wslconfig_gao.txt`
 - `logs/day1_gao.md`
 - `04_实验与日志/附录C_复现日志_模板.md`（日志表追加 Day 1 一行）
-- commit：`feat(gao): add WSL2 config and env notes`（`<待填>`）
+- commit：`feat(gao): add WSL2 config and env notes`（`71fcc0e`）
 
 ## 明天（Day 2）计划
 
