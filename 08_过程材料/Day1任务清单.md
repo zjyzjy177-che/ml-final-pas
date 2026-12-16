@@ -68,20 +68,20 @@ git checkout main
 | 项目 | 内容 |
 |---|---|
 | 分支 | `feat/zhang-summary` |
-| 任务 | 建库、拉人、建分支；补 `env/setup_notes.md` 模板；建 `results/`、`figures/` 占位；确认 `.gitignore` |
-| 产出 | 仓库链接、`env/setup_notes.md`、`README.md` 里的仓库地址 |
-| 验收 | 5 个人都能 clone；每人能 push 自己的分支 |
-| 第一条 commit | `chore(zhang): add env template and folders` |
+| 任务 | 建库、拉人、建分支；补 `env/setup_notes.md` 模板；建 `results/`、`figures/` 占位；确认 `.gitignore`；准备 Mac 端 conda/PyTorch 环境（能 `import torch`） |
+| 产出 | 仓库链接、`env/setup_notes.md`、`logs/day1_zhang.md`、`README.md` 里的仓库地址 |
+| 验收 | 5 个人都能 clone；每人能 push 自己的分支；Mac 能 `import torch` |
+| 第一条 commit | `chore(zhang): add env template, folders and mac notes` |
 
 ### 曲慧怡
 
 | 项目 | 内容 |
 |---|---|
 | 分支 | `feat/qu-method` |
-| 任务 | 精读论文 3.1–3.3；写 1 页方法笔记（PCA、坐标、自适应搜索，各 3–5 句）；开始写报告引言 |
-| 产出 | `notes/method.md`、`02_报告/sections/01_引言_曲慧怡.md` |
-| 验收 | 能用自己的话讲清“为什么 10 个参数够” |
-| 第一条 commit | `docs(qu): method notes and intro draft` |
+| 任务 | 装 WSL2 + CUDA（GPU4：RTX 4060 8GB）；clone PAS；跑 `nvidia-smi` / `torch.cuda.is_available()`；精读论文 3.1–3.3；写 1 页方法笔记；开始写报告引言 |
+| 产出 | `logs/day1_qu.md`、`notes/method.md`、`02_报告/sections/01_引言_曲慧怡.md` |
+| 验收 | `cuda.is_available()=True`；能用自己的话讲清“为什么 10 个参数够” |
+| 第一条 commit | `feat(qu): add WSL2 env notes and method notes` |
 
 ### 游政航
 
@@ -147,7 +147,7 @@ git checkout feat/<你的分支>
 >
 > 今天每人做三件事：
 > 1. 接受邀请，clone 仓库，切到自己的分支（分支名见 `08_过程材料/Day1任务清单.md`）。
-> 2. 完成自己那一项 Day 1 任务（张建宇建库/环境模板；曲慧怡方法笔记；游政航、高旻昊、汪汝灵洁三台 4060 装 WSL2+CUDA；汪汝灵洁另做实验设置表+PPT 草稿）。
+> 2. 完成自己那一项 Day 1 任务（张建宇建库/环境模板；曲慧怡、游政航、高旻昊、汪汝灵洁四台 4060 装 WSL2+CUDA；曲慧怡另写方法笔记；汪汝灵洁另做实验设置表+PPT 草稿）。
 > 3. 填一行复现日志，提交并 push 自己的分支。
 >
 > 要求：`git config user.name` 用真实姓名；commit message 格式 `feat(姓名): 做了什么`；今天结束前每人至少 1 个 commit。

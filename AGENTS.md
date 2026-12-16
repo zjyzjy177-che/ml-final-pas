@@ -115,8 +115,8 @@ bash run.sh
 
 | 成员 | 分支 | 任务 | 主要产出 |
 |---|---|---|---|
-| 张建宇 | `feat/zhang-summary` | 仓库、结果汇总、PCA 消融、报告整合 | `scripts/summarize.py`、`results/summary.csv`、报告 PDF |
-| 曲慧怡 | `feat/qu-method` | 方法精读、报告 1–4 节、FID 复核、差异分析 | `notes/method.md`、报告章节、`logs/fid_check.md` |
+| 张建宇 | `feat/zhang-summary` | 仓库、复现协议、结果汇总、Mac 端小规模独立复核、报告整合 | `scripts/summarize.py`、`results/summary.csv`、`logs/mac_check.md`、报告 PDF |
+| 曲慧怡 | `feat/qu-method` | 方法精读、报告 1–4 节、FID 复核、PCA 消融（GPU4） | `notes/method.md`、报告章节、`logs/fid_check.md`、`results/E9/E11.csv` |
 | 游政航 | `feat/you-core` | 环境、baseline、PAS NFE=10 | `results/E1.csv`、`results/E2.csv` |
 | 高旻昊 | `feat/gao-extension` | NFE 曲线、iPNDM+PAS / 第二 seed | `results/E3–E8.csv`、扩展表 |
 | 汪汝灵洁 | `feat/wang-visual` | GPU3 第二 seed、PCA 消融、采样图、流程图、PPT、日志 | `results/E2b.csv`、`E9/E11.csv`、`figures/`、PPT、日志汇总 |
