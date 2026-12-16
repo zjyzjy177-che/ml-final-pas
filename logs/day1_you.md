@@ -276,6 +276,8 @@ SMOKE_RC=0
 - 保留（都在被 `.gitignore` 忽略的 `03_代码/pas-official/` 下）：checkpoint 223,173,327 B、stats 33,571,316 B、官方代码（未修改，HEAD `ea6951b`）。
 - 本次只改了仓库内两份文档：`logs/day1_you.md` 与 `04_实验与日志/附录C_复现日志_模板.md`。
 
+commit：`4964382 feat(you): record WSL2 pas environment and GPU smoke`（`feat/you-core`）。
+
 ### 7.7 下一步
 
 - 建议先跑 **10k 张 baseline（DDIM，NFE=10，`get_pas=no`）** 快速检查（AGENTS.md 4.3：先 10k 再 50k），确认 `out/cifar10/<para_name>/` 出图、FID 脚本能跑；再跑 50k 的 E1 baseline 与 E2 PAS，结果写进 `04_实验与日志/实验结果汇总表.md`。`run_cifar10.sh` 里 `seeds` 仍按官方 CIFAR-10 的 `0-49999`，10k 快速检查需临时改 `seeds=0-9999` 并记录，不混入正式结果。

@@ -9,7 +9,7 @@
 | 日期 | 成员 | 工作内容 | 用时 | 遇到的问题 | 解决方法 | 产出（文件 / commit） |
 |---|---|---|---|---|---|---|
 | 12/16 | 游政航 | Day1：检查 WSL2/CUDA、clone 官方 PAS、Windows 原生 GPU 冒烟（2 张，NFE=10） | 约 0.5h（WSL2 待重启后继续） | WSL 虚拟化未启用且无管理员；上游仓库缺 `solvers.py`；首次下载 checkpoint 后 `model_path=None` 报 `TypeError` | `wsl --install --no-distribution` 返回成功、待重启；仓库外临时空 stub 注入 `PYTHONPATH`；重跑一次用已下载的 checkpoint | `logs/day1_you.md`、`03_代码/our_changes/run_cifar10.sh` / `692a0d0` |
-| 12/16 | 游政航 | Day1 续：WSL2（Ubuntu 22.04）建 `pas` 环境（torch 2.3.1+cu121，CUDA 可用）；下载 FID stats；torchrun GPU 冒烟（2 张，NFE=10）；pytorch-fid 2 图冒烟 | 约 1h | WSL 直连下载约 250 KB/s 且访问不到 Windows 代理；官方 `environment.yml` 受 defaults 频道 ToS 阻断，且本机无 nvcc（flash-attn 需编译） | Windows 临时本机中继 18080→7890 仅作下载；按 AGENTS fallback 建 Python 3.9 环境；Linux wheel 在 Windows 预下载后 WSL 离线安装；冒烟 11.148s 出 2 张 32×32 图 | `logs/day1_you.md`、`03_代码/pas-official/stats/cifar10-32x32.npz`（本地忽略） / （commit 待回填） |
+| 12/16 | 游政航 | Day1 续：WSL2（Ubuntu 22.04）建 `pas` 环境（torch 2.3.1+cu121，CUDA 可用）；下载 FID stats；torchrun GPU 冒烟（2 张，NFE=10）；pytorch-fid 2 图冒烟 | 约 1h | WSL 直连下载约 250 KB/s 且访问不到 Windows 代理；官方 `environment.yml` 受 defaults 频道 ToS 阻断，且本机无 nvcc（flash-attn 需编译） | Windows 临时本机中继 18080→7890 仅作下载；按 AGENTS fallback 建 Python 3.9 环境；Linux wheel 在 Windows 预下载后 WSL 离线安装；冒烟 11.148s 出 2 张 32×32 图 | `logs/day1_you.md`、`03_代码/pas-official/stats/cifar10-32x32.npz`（本地忽略） / `4964382` |
 | 12/16 | 高旻昊 | 装 WSL2 + 配 `.wslconfig` | 4h | 16GB 内存紧张 | 限制 WSL 内存 8GB | `logs/day1_gao.md` / `b2c3d4` |
 | 12/16 | 张建宇 | 建 Git 仓库、README、日志模板 | 3h | — | — | `README.md` / `c3d4e5` |
 | 12/16 | 曲慧怡 | 精读 3.1–3.3，写方法笔记 | 3h | PCA 基向量不理解 | 查教程 + 问组长 | `notes/method.md` / `d4e5f6` |
