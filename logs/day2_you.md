@@ -112,3 +112,70 @@ PYTHONUNBUFFERED=1 RUN_STAGE=baseline bash ../our_changes/run_cifar10.sh 2>&1 \
 - `04_实验与日志/实验结果汇总表.md` 的 E1 行已填入：采样 50k、Seed 0、RTX 4060 8GB、`1h0m11s（采样 57m38s）`、FID `15.68`、日志与 commit、状态 `完成`。
 - `04_实验与日志/附录C_复现日志_模板.md` 追加 12/16 一行。
 - 下一步：E2 PAS 50k（`RUN_STAGE=pas`，`get_pas=yes`，其余同 E1）。
+
+## 6. E2 PAS 50k 正式结果（2026-12-16 晚，接 E1 之后）
+
+### 6.1 启动前补依赖
+
+运行 `RUN_STAGE=pas` 前先做导入检查：
+
+```text
+Traceback (most recent call last):
+  File ".../search_by_pca.py", line 23, in <module>
+    import lpips
+ModuleNotFoundError: No module named 'lpips'
+```
+
+在 WSL `pas` 环境执行 `python -m pip install --no-input lpips` → `Successfully installed lpips-0.1.4`（本次 loss_type=L1，未实例化 LPIPS 模型）。重试 `PYTHONPATH=../our_changes python -c "import solvers, tea_solvers, plug_solvers, pca_utils, search_by_pca, get_tea_traj"` → `E2_IMPORTS_OK`。官方代码未改。
+
+### 6.2 命令与配置
+
+```bash
+source ~/miniconda3/etc/profile.d/conda.sh && conda activate pas
+cd "/mnt/c/Users/youzh/Documents/机器学习/大作业/ml-final-pas/03_代码/pas-official"
+PYTHONUNBUFFERED=1 RUN_STAGE=pas bash ../our_changes/run_cifar10.sh 2>&1 \
+  | tee -a "../results/raw_logs/E2_you_pas_50k.log"
+```
+
+- 配置同 E1（CIFAR-10，DDIM，`solver=euler`，`num_steps=11` 即 NFE=10，`seeds=0-49999`，`batch=16`，`PCA_num=4`，`use_xT=yes`，`schedule_type=polynomial`，`schedule_rho=7`，`max_order=3`，`CUDA_VISIBLE_DEVICES=0`），其中 `get_pas=yes`；teacher 用 `tea_solver=heun`、`tea_NFE=100`（日志 `tea_NFE_gt: 100`）、`tea_seeds=0-4999`（5000 条）；search 用 `epochs=1000`、`early_stop=10`、`learning_rate=0.01`、`loss_type=L1`、`first_time_tau=0.0001`、`others_time_tau=0.0001`、`order=3`。
+- para_name：`cifar10-euler-heun-10-yes-yes-0.0001-0.0001-100-0-4999-4-polynomial-0.01-L1-3`（与 E1 的 `...-yes-no-...` 不同，输出目录独立）。
+- 原始日志：`results/raw_logs/E2_you_pas_50k.log`（244,932 字节）。
+
+### 6.3 各阶段实测（来自日志与输出目录）
+
+| 阶段 | 实测 |
+|---|---|
+| 开始 / 结束（日志） | `start 2026-12-16 19:07:44` / `end 2026-12-16 20:54:17` |
+| **总耗时** | **6393 秒（1 小时 46 分 33 秒）** |
+| ① teacher trajectory | `Generating 5000 teacher trajectory...`，`313/313 [38:24<00:00, 7.36s/batch]` → `tea_traj done.`；输出 `out/traj/cifar10-10-heun-100-0-4999/`，6 个文件共 738,460,752 字节（保留，被忽略） |
+| ② search_by_pca 训练 | 日志 `all time points need to be corrected: 4,6,8`、`search done.`；坐标保存到 `out/coordinates/cifar10-euler-heun-10-yes-yes-0.0001-0.0001-100-0-4999-4-polynomial-0.01-L1-3.pkl`（1,033 字节）。修正点与坐标见 6.4 |
+| ③ PAS 50k 采样 | `Generating 50000 images ...`，`3125/3125 [59:37<00:00, 1.14s/batch]` → `Done.` |
+| ④ FID | `Calculating statistics for 50000 images...` `200/200 [02:04<00:00, 1.60batch/s]` → `Calculating FID...` |
+| **FID（官方 `fid.py`）** | **4.34921**（表按两位小数为 **4.35**） |
+| 退出码 | `RUN_RC=0`；日志全文无 `Traceback`/`Error`/`Exception` |
+| 输出图片 | **50000 个 PNG**，逐张 PIL 检查均为 32×32 RGB，异常 0；合计 **112,515,051 字节** |
+| 警告 | 采样阶段 `sample_by_pca.py:289: DeprecationWarning: 'mode' parameter is deprecated ... Pillow 13`（无害） |
+
+说明：日志未给每个阶段单独打时间戳；teacher 38:24、采样 59:37、FID 统计 02:04 来自 tqdm 计时，其余时间包含模型加载、teacher 结果保存、search 训练与 FID 收尾，总耗时以日志首尾时间为准（6393 s）。
+
+### 6.4 搜索到的坐标（日志原文）
+
+```text
+searched coordinates dict:
+4: tensor([55.1515,  1.2058,  0.1445,  0.0887]). loss_origin: 0.07203143485152302, loss: 0.043490019725106015
+6: tensor([54.0566,  4.3664,  0.7893,  0.9391]). loss_origin: 0.0646901241958903, loss: 0.0510591632261063
+8: tensor([44.5011, 17.3682,  2.7450,  7.4153]). loss_origin: 0.056663960575486144, loss: 0.05372389871329545
+all time points need to be corrected: 4,6,8
+search done.
+```
+
+### 6.5 与原文及 E1 的对照（照实记录）
+
+- 原文：CIFAR-10，DDPM/DDIM 框架下 DDIM NFE=10 50k，FID **15.69 → 4.37**（加 PAS 后）。
+- 本次：E1 baseline FID **15.6841**（两位 15.68），E2 PAS FID **4.34921**（两位 4.35）。
+  - E1 对原文 15.69：−0.0059（两位小数 −0.01）；
+  - E2 对原文 4.37：−0.0208（两位小数 −0.02）；
+  - E2 相对 E1：15.6841 → 4.34921，降低 **11.3349**，约 **72.3%**。
+- 与原文两处差异都在 0.01–0.02 级别且略低（更好）；本次为单 seed（seed 0）单次运行，未做多次重复或方差估计；FID 由官方 `fid.py` 对 `stats/cifar10-32x32.npz` 计算，未使用 `pytorch-fid`。
+- 登记：`04_实验与日志/实验结果汇总表.md` 的 E2 行已填入（采样 50k、Seed 0、RTX 4060 8GB、`1h46m33s（teacher 38m24s + 采样 59m37s）`、FID `4.35`、日志与 commit、状态 `完成`）；附录 C 已追加 12/16 一行。
+- 官方 `pas-official` tracked 文件未修改；checkpoint、stats、teacher traj（约 704 MB）、coordinates、50k 采样输出都保留在被 `.gitignore` 忽略的 `pas-official/` 内，不进入 git。
