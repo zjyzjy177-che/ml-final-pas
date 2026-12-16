@@ -1,0 +1,41 @@
+# Python / env
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.DS_Store
+
+# data / checkpoints / stats
+data/
+datasets/
+checkpoints/
+stats/
+outputs/
+out/
+wandb/
+*.bin
+*.npz
+*.npy
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# upstream code: clone locally, don't commit the whole repo
+03_代码/pas-official/
+03_代码/PAS/
+
+# secrets
+.env
+*.key
+*.pem
+
+# logs (keep selected logs; ignore raw dumps)
+*.log
+!results/raw_logs/*.log
+
+# large / private course materials
+00_作业要求/
+01_论文与选题/PAS_论文原文_arXiv2411.06503.pdf
