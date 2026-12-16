@@ -1,30 +1,54 @@
 #!/bin/bash
 # =============================================================================
-# run_cifar10.sh — 游政航（feat/you-core）Day 1 产出
+# run_cifar10.sh — 游政航（feat/you-core）产出
 # 来源：官方 run.sh（https://github.com/onefly123/PAS，commit ea6951bf815e30852d564e40399bb60d9b3a2ee3）
-# 只改配置，不改核心算法。改动点均以 [our_changes] 标注（对照 AGENTS.md 4.1）：
+# 只改配置/环境，不改核心算法。改动点均以 [our_changes] 标注（对照 AGENTS.md 4.1）：
 #   - DATASET_list=("cifar10")   与要求一致（上游已是此值）
 #   - get_pas_list=("no" "yes")  上游原为 ("yes")：先跑 baseline，再跑 PAS
 #   - NFE_list=(10)              上游原为 (5 6 8 10)：先只跑主结果 NFE=10
 #   - GPU_INDEX=0                与要求一致（上游已是此值），单卡
 #   - CIFAR 的 BATCH_SIZE=16     上游 cifar10 走 else 分支为 64；新增 cifar10 分支设为 16（8GB 显存，OOM 改 8）
-# 用法（WSL2 里、装好 conda 环境后）：
+# 用法（WSL2 里、使用 ~/miniconda3/envs/pas 环境时）：
 #   cd 03_代码/pas-official
-#   cp ../our_changes/run_cifar10.sh . && bash run_cifar10.sh
-# 实测已知的上游问题（详见 logs/day1_you.md，本次未改官方核心文件）：
+#   bash ../our_changes/run_cifar10.sh              # 正式：baseline + PAS，各 50k（seeds 0-49999）
+#   QUICK_10K=1 bash ../our_changes/run_cifar10.sh  # 快速检查：只跑 baseline，seeds 0-9999，输出目录以 quick10k- 开头
+#   （也可以把脚本 cp 到 pas-official 目录后运行；脚本会自动找 03_代码/our_changes/solvers.py。）
+# PYTHONPATH：脚本开头会把 03_代码/our_changes 加入 PYTHONPATH，以提供上游 ea6951b 缺失的 solvers.py 空占位模块；
+#   不需要改官方仓库文件，也不依赖临时目录。
+# 已知的上游问题（详见 logs/day1_you.md / logs/day2_you.md，未改官方核心文件）：
 #   1) ea6951b 缺 solvers.py，5 个入口脚本里的 `import solvers` 会报 ModuleNotFoundError；
-#      冒烟时在仓库外用临时空 stub 经 PYTHONPATH 绕过（该名字在 CIFAR-10 路径中未被使用）。
+#      已由本目录的 solvers.py（空占位）经 PYTHONPATH 固定解决。
 #   2) 首次运行会自动下载 CIFAR-10 checkpoint（约 213 MB）到 ./src/cifar10/；首次下载后
 #      check_file_by_key 返回 None 会报 TypeError，直接再运行一次即可（checkpoint 已存在时正常）。
-#   3) FID 需要 stats/cifar10-32x32.npz（官方 README 的 Google Drive 链接）和 pytorch_fid 包，当前尚未就位。
-# 尚未实跑：完整 run.sh（会按 50k 采样）；本脚本配置按 AGENTS.md 4.1 写好，WSL2 就绪后先 10k 快速检查再 50k 正式。
+#   3) FID 需要官方 README 的 stats/cifar10-32x32.npz（已下载到 ./stats/）。
+# 注意：QUICK_10K=1 的 10k 结果只用于快速检查，不写进正式结果；para_name 加 quick10k- 前缀避免与 50k 输出混淆。
 # =============================================================================
+
+# ---- [our_changes] 固定 solvers.py 占位模块的 PYTHONPATH ----
+_SRC="${BASH_SOURCE[0]:-$0}"
+SCRIPT_DIR="$(cd "$(dirname "$_SRC")" && pwd)"
+if [ -f "$SCRIPT_DIR/solvers.py" ]; then
+    OUR_CHANGES_DIR="$SCRIPT_DIR"
+elif [ -f "$SCRIPT_DIR/../our_changes/solvers.py" ]; then
+    OUR_CHANGES_DIR="$(cd "$SCRIPT_DIR/../our_changes" && pwd)"
+else
+    echo "ERROR: cannot find 03_代码/our_changes/solvers.py (upstream ea6951b is missing solvers.py)." >&2
+    exit 1
+fi
+export PYTHONPATH="$OUR_CHANGES_DIR${PYTHONPATH:+:$PYTHONPATH}"
+
+# ---- [our_changes] 快速检查开关：默认 0=正式 AGENTS 4.1 配置；QUICK_10K=1=仅 baseline + seeds 0-9999 ----
+QUICK_10K="${QUICK_10K:-0}"
 
 # nohup bash -c '
 DATASET_list=("cifar10")  # "cifar10" "ffhq" "imagenet64" "lsun_bedroom" "ms_coco"  # [our_changes] 仅 CIFAR-10（与要求一致，上游已是此值）
 
 GPU_INDEX=0  # [our_changes] 单卡，与要求一致（上游已是此值）
-get_pas_list=("no" "yes")  # "yes" or "no"  Explanation: Whether to use the PAS method.  # [our_changes] 上游原为 ("yes")：先 baseline 再 PAS
+if [ "$QUICK_10K" = "1" ]; then
+    get_pas_list=("no")  # [our_changes] 10k 快速检查只跑 baseline
+else
+    get_pas_list=("no" "yes")  # "yes" or "no"  Explanation: Whether to use the PAS method.  # [our_changes] 上游原为 ("yes")：先 baseline 再 PAS
+fi
 cal_fid="yes"  # "yes" "no"  Explanation: Whether to perform the FID computation
 
 order_list=(3)  # 4 3 2  Explanation: Order for ipndm (recommended as 3) or deis (recommended as 4)
@@ -67,7 +91,11 @@ if [ "$DATASET" = "ms_coco" ]; then
     seeds=0-9999
 else
     GUIDANCE_FLAGS=""
-    seeds=0-49999
+    if [ "$QUICK_10K" = "1" ]; then
+        seeds=0-9999  # [our_changes] 10k 快速检查
+    else
+        seeds=0-49999
+    fi
 fi
 
 if [ "$DATASET" = "lsun_bedroom" ]; then
@@ -83,6 +111,9 @@ fi
 
 
 para_name="$DATASET-$METHOD-$METHOD_TEA-$NFE-$use_xT-$get_pas-$first_time_tau-$others_time_tau-$tea_NFE-$tea_seeds-$PCA_num-$schedule_type-$learning_rate-$loss_type-$order"
+if [ "$QUICK_10K" = "1" ]; then
+    para_name="quick10k-$para_name"  # [our_changes] 10k 快速检查使用独立输出目录，避免覆盖 50k 结果
+fi
 out_dir=out/$DATASET/$para_name
 tea_traj_dir="out/traj/$DATASET-$NFE-$METHOD_TEA-$tea_NFE-$tea_seeds/"
 
