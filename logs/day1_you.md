@@ -148,6 +148,8 @@ exit=0。产出 `000000\000000.png`（1,724 B）、`000000\000001.png`（1,824 B
 | `03_代码/our_changes/run_cifar10.sh` | 官方 `run.sh`（`ea6951b`）副本，按 AGENTS.md 4.1 改好 CIFAR-10 配置，改动处有 `[our_changes]` 注释 |
 | `04_实验与日志/附录C_复现日志_模板.md` | 填入游政航 Day1 一行 |
 
+commit：`692a0d0 feat(you): add WSL2 env notes and run script`（`feat/you-core`）。
+
 ## 6. 下一步
 
 1. 用户：重启 → `wsl --install -d Ubuntu-22.04` → 本地设置 Linux 用户名/密码 → `nvidia-smi` 结果告诉 agent。
