@@ -1,5 +1,7 @@
 # 机器学习 I 期末大作业 · PAS 复现项目
 
+> **GitHub 仓库**：<https://github.com/zjyzjy177-che/ml-final-pas>
+
 > **论文**：Diffusion Sampling Correction via Approximately 10 Parameters（PAS），ICML 2025 主会
 >
 > **组号**：第 __ 组

@@ -143,7 +143,7 @@ git checkout feat/<你的分支>
 
 ## 4. 发群里的一段话（可直接复制）
 
-> 大家好，仓库建好了：`https://github.com/<组长用户名>/ml-final-pas`（private，已拉大家）。
+> 大家好，仓库建好了：`https://github.com/zjyzjy177-che/ml-final-pas`（private，已拉大家）。
 >
 > 今天每人做三件事：
 > 1. 接受邀请，clone 仓库，切到自己的分支（分支名见 `08_过程材料/Day1任务清单.md`）。
