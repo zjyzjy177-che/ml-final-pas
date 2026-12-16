@@ -11,6 +11,8 @@
 # 用法（WSL2 里、使用 ~/miniconda3/envs/pas 环境时）：
 #   cd 03_代码/pas-official
 #   bash ../our_changes/run_cifar10.sh              # 正式：baseline + PAS，各 50k（seeds 0-49999）
+#   RUN_STAGE=baseline bash ../our_changes/run_cifar10.sh  # 正式：只跑 E1 baseline（50k，get_pas=no）
+#   RUN_STAGE=pas bash ../our_changes/run_cifar10.sh       # 正式：只跑 E2 PAS（50k，get_pas=yes：teacher traj + search + 采样 + FID）
 #   QUICK_10K=1 bash ../our_changes/run_cifar10.sh  # 快速检查：只跑 baseline，seeds 0-9999，输出目录以 quick10k- 开头
 #   （也可以把脚本 cp 到 pas-official 目录后运行；脚本会自动找 03_代码/our_changes/solvers.py。）
 # PYTHONPATH：脚本开头会把 03_代码/our_changes 加入 PYTHONPATH，以提供上游 ea6951b 缺失的 solvers.py 空占位模块；
@@ -40,12 +42,19 @@ export PYTHONPATH="$OUR_CHANGES_DIR${PYTHONPATH:+:$PYTHONPATH}"
 # ---- [our_changes] 快速检查开关：默认 0=正式 AGENTS 4.1 配置；QUICK_10K=1=仅 baseline + seeds 0-9999 ----
 QUICK_10K="${QUICK_10K:-0}"
 
+# ---- [our_changes] 正式运行阶段开关：both(默认，先 baseline 后 PAS) / baseline(只跑 E1) / pas(只跑 E2) ----
+RUN_STAGE="${RUN_STAGE:-both}"
+
 # nohup bash -c '
 DATASET_list=("cifar10")  # "cifar10" "ffhq" "imagenet64" "lsun_bedroom" "ms_coco"  # [our_changes] 仅 CIFAR-10（与要求一致，上游已是此值）
 
 GPU_INDEX=0  # [our_changes] 单卡，与要求一致（上游已是此值）
 if [ "$QUICK_10K" = "1" ]; then
     get_pas_list=("no")  # [our_changes] 10k 快速检查只跑 baseline
+elif [ "$RUN_STAGE" = "baseline" ]; then
+    get_pas_list=("no")  # [our_changes] 正式 E1：只跑 50k baseline（get_pas=no）
+elif [ "$RUN_STAGE" = "pas" ]; then
+    get_pas_list=("yes")  # [our_changes] 正式 E2：只跑 50k PAS（get_pas=yes）
 else
     get_pas_list=("no" "yes")  # "yes" or "no"  Explanation: Whether to use the PAS method.  # [our_changes] 上游原为 ("yes")：先 baseline 再 PAS
 fi

@@ -108,10 +108,13 @@ bash run.sh
 ```bash
 cd 03_代码/pas-official
 bash ../our_changes/run_cifar10.sh              # 正式：baseline + PAS，各 50k，NFE=10，batch=16
+RUN_STAGE=baseline bash ../our_changes/run_cifar10.sh  # 正式：只跑 E1 baseline（50k，get_pas=no）
+RUN_STAGE=pas bash ../our_changes/run_cifar10.sh       # 正式：只跑 E2 PAS（50k，get_pas=yes）
 QUICK_10K=1 bash ../our_changes/run_cifar10.sh  # 10k 快速检查：只跑 baseline（seeds 0-9999），输出到 out/cifar10/quick10k-*
 ```
 
 - `run_cifar10.sh` 开头会自动把 `03_代码/our_changes` 加入 `PYTHONPATH`（无论脚本在 `our_changes/` 下运行，还是被复制到 `pas-official/` 后运行；找不到 `solvers.py` 会直接报错退出），不依赖临时目录。
+- `RUN_STAGE=baseline|pas` 分阶段跑正式 50k（默认 `both`：先 baseline 后 PAS）；E1、E2 各自的 `para_name` 已包含 `get_pas` 标记，输出目录互不覆盖。
 - `QUICK_10K=1` 只用于快速检查：只跑 `get_pas=no`（baseline），`seeds=0-9999`，`para_name` 加 `quick10k-` 前缀、输出目录单独，不会覆盖 50k 正式结果；**10k 结果不得当作正式结果写进报告**。
 - 本机环境与实测记录见 `logs/day1_you.md`、`logs/day2_you.md`；首次运行会自动下载 checkpoint 到 `./src/cifar10/`，FID stats 在 `./stats/cifar10-32x32.npz`（都在被 `.gitignore` 忽略的 `pas-official/` 内，不进仓库）。
 
