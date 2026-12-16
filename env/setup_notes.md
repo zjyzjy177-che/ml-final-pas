@@ -8,7 +8,7 @@
 | 成员 | 机器 | GPU | 系统 / 环境 | PyTorch | 状态 |
 |---|---|---|---|---|---|
 | 张建宇 | MacBook Air M4，24GB | Apple M4（MPS） | macOS / conda | 2.13.0，MPS=True | 可用 |
-| 曲慧怡 | HP 暗影精灵 10 | RTX 4060 Laptop 8GB | Windows 11 + WSL2 | 【待填】 | 待装 |
+| 曲慧怡 | HP 暗影精灵 10 | RTX 4060 Laptop 8GB | Windows 11 + WSL2（Ubuntu，Python 3.9.25） | 2.3.1+cu121，CUDA=True，sm_89 | 可用（2026-12-16） |
 | 游政航 | i7-13650HX，24GB | RTX 4060 Laptop 8GB | Windows 11 + WSL2 | 【待填】 | 待装 |
 | 高旻昊 | 华硕天选 5 Pro | RTX 4060 Laptop 8GB | Windows 11 + WSL2（内存 8GB 限制） | 【待填】 | 待装 |
 | 汪汝灵洁 | 荣耀 MagicBook Pro 16 | RTX 4060 Laptop 8GB | Windows 11 + WSL2 | 【待填】 | 待装 |
