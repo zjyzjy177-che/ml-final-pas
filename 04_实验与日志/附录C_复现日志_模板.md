@@ -12,7 +12,7 @@
 | 12/16 | 高旻昊 | 装 WSL2 + 配 `.wslconfig` | 4h | 16GB 内存紧张 | 限制 WSL 内存 8GB | `logs/day1_gao.md` / `b2c3d4` |
 | 12/16 | 张建宇 | 建 Git 仓库、README、日志模板 | 3h | — | — | `README.md` / `c3d4e5` |
 | 12/16 | 曲慧怡 | 精读 3.1–3.3，写方法笔记 | 3h | PCA 基向量不理解 | 查教程 + 问组长 | `notes/method.md` / `d4e5f6` |
-| 12/16 | 汪汝灵洁 | 装 WSL2 + CUDA（GPU3）；读 4.1–4.3，整理实验设置表 | 5h | — | — | `logs/day1_wang.md` / `e5f6a7` |
+| 12/16 | 汪汝灵洁 | 装 WSL2 + CUDA（GPU3）；clone PAS；读 4.1–4.3，整理实验设置表；PPT 大纲草稿 | 3h | 镜像只有 35KB/s、断点续传把安装包下坏、WSL 内用不了 localhost 代理 | 换南大（conda）+ 华为云（pip）镜像；删半成品重下；放弃代理走镜像 | `logs/day1_wang.md`、`notes/experiment.md`、`PPT大纲_草稿.md` / `9fbcfec` |
 | 12/17 | 游政航 | 跑 DDIM baseline NFE=10 | 3h | 显存 OOM | batch 16→8 | `results/E1.csv` / `f6a7b8` |
 | 12/17 | 高旻昊 | 跑 NFE=5 baseline | 2h | FID stats 路径不对 | 改 `ref_path` | `results/E3.csv` / `a7b8c9` |
 | … | … | … | … | … | … | … |
