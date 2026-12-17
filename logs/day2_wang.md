@@ -99,7 +99,17 @@
 
 - 采样图 / 方法流程图：E7/E8 的 50k 图已在 `03_代码/pas-official/out/cifar10/e7-.../`、`e8-.../`，可挑图做“iPNDM baseline vs PAS”对照面板
 
-## 5. 产出 / commit
+## 5. 可视化产出（Day2 清单第 4 项）
+
+| 文件 | 内容 | 用途 |
+|---|---|---|
+| `figures/samples_ipndm_vs_pas.png` | 8 个 seed 的 iPNDM baseline / iPNDM+PAS 同 seed 上下配对，第三行是按各图最大值归一化的修正量 | PPT 第 9 页；报告图 |
+| `figures/pas_pipeline.png` | 六步流程图（checkpoint → teacher 轨迹 → 误差诊断 → PCA → 坐标搜索 → 采样）+ 右侧实测结果卡 | PPT 第 4 页方法总览 |
+| `03_代码/our_changes/make_figs_wang.py` | 生成上面两张图的脚本（纯 Pillow，可复跑） | 复现可视化 |
+
+作图时发现一个值得写进报告的现象：**iPNDM 的 PAS 改动是“低幅度、全图”的**——同 seed 逐像素比对，平均 |Δ|≈1.4/255（seed 0/1/2/100/12345 分别为 1.56 / 1.18 / 1.43 / 1.45 / 1.35），97% 像素都有微小变化，最大差 5–11/255，但没有哪块区域被大改。也就是说 PAS 不是“局部贴补丁”，而是在低噪声段给整条轨迹一个一致的小位移，统计上把分布推向真图（FID 3.69 → 2.83）。这也解释了为什么肉眼几乎看不出差别。
+
+## 6. 产出 / commit
 
 - 脚本：`03_代码/our_changes/run_cifar10_wang.sh`、`day2_wang_queue.sh`、`temp_guard.sh`
 - 原始日志：`results/raw_logs/day2_wang_10k_check.log`、`E2b_wang_pas_50k_seed2.log`、`temp_guard_1217.log`
