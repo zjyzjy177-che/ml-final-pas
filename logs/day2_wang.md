@@ -71,9 +71,18 @@
 
 这条基本是“零误差复现”：iPNDM 换 solver 后仍与原文小数第二位吻合，说明我们的采样链路（checkpoint + heun/ipndm 系数 + FID stats）没有系统性偏差，也反证 E2 的 −0.02 只是噪声。
 
-### 2.5 E8：iPNDM + PAS 50k（进行中）
+### 2.5 E8：iPNDM + PAS 50k（NFE=10，seeds 0-49999）
 
-22:38 启动。teacher 轨迹**复用了 E2b 的** `out/traj/cifar10-10-heun-100-0-4999/`（日志 `tea_traj already exists`）：teacher 只由 `dataset-NFE-方法-种子` 决定，与学生 solver 无关，官方代码本来也会跳过，所以复用是正确的，且省掉 41 分钟重复生成。
+| 项 | 实测 |
+|---|---|
+| para_name | `e8-cifar10-ipndm-heun-10-yes-yes-0.0001-0.0001-100-0-4999-4-polynomial-0.01-L1-3` |
+| teacher 轨迹 | **复用 E2b 的** `out/traj/cifar10-10-heun-100-0-4999/`（日志 `tea_traj already exists`）：teacher 只由 dataset/NFE/方法/种子决定，与学生 solver 无关，官方代码本来也跳过，省 41 分钟 |
+| search | 10 分钟；**只需修正时间点 6、8**（DDIM 要 4、6、8）——iPNDM 有 3 阶历史，早期时间点本身误差就小，PAS 不需要在那里介入 |
+| 采样 | 3125 批，1.03 s/批，53m35s，50000 张 |
+| **FID** | **2.82699**（原文 2.84，差 −0.013） |
+| 起止 | 22:38:25 → 23:45:40，1h07m |
+
+**扩展部分的结论**：iPNDM **3.69 → 2.83（−0.86，相对 −23%）**，而 DDIM 是 15.68 → 4.35（相对 −72%）。PAS 对更强的求解器收益变小，这与“baseline 越接近真实 ODE 解、可纠正的离散化误差越少”的解释一致，可以作为报告第 5 节扩展实验的讨论点。
 
 ## 3. 遇到的问题与解决
 
@@ -88,8 +97,7 @@
 
 ## 4. 未完成 / 进行中
 
-- E8（iPNDM + PAS，NFE=10，50k）：22:38 启动，约 23:40 出数
-- 采样图 / 方法流程图：待 E8 结束后做（E7 的 `out/` 里已有 50k 图可挑）
+- 采样图 / 方法流程图：E7/E8 的 50k 图已在 `03_代码/pas-official/out/cifar10/e7-.../`、`e8-.../`，可挑图做“iPNDM baseline vs PAS”对照面板
 
 ## 5. 产出 / commit
 
