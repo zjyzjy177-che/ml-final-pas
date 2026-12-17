@@ -79,6 +79,12 @@ TypeError: expected string or bytes-like object
 
 E11 于 14:33:10 启动，复用 teacher 轨迹。日志中出现的 `Time point 0 cannot be corrected. Because PCA_num: 4.` 是官方 `search_by_pca.py` 第 314 至 316 行的硬性分支，原因是首个时间点的第一坐标以当前方向的 L2 范数初始化，占去一个自由度，剩余维度不足以容纳 4 维 PCA 基。E2 的日志里同样有这一行，两者判定集合都是 4、6、8。因此 E11 与 E2 的差别只剩运行环境，可以作为一次确定性重跑。
 
+## 4.3 E11 首次启动被回收与两个仓库级问题
+
+**(1) `nohup` 加 `setsid` 也挡不住 WSL 会话回收。** E11 第一次用 `nohup setsid ... &` 启动，14:33:10 打出 `[2/4] search_by_pca` 后，约 10 分钟再查看时 GPU 占用 0%、`ps` 里没有任何 python 进程，日志停在 `Time point 0 cannot be corrected`。判断是启动它的 WSL 会话退出后整个进程组被回收，`nohup` 只能挡 SIGHUP，挡不住 WSL 关闭发行版实例。改为由 PowerShell 后台任务托管一个**前台**的 `wsl bash -lc "..."`，让 wsl 进程常驻，14:38:45 重启后正常进入 search（GPU 88%、显存 1032 MiB）。这条对全组都有用，尤其是准备跑长任务的队友。
+
+**(2) Windows 的 `core.autocrlf=true` 会把 `.sh` 检出成 CRLF。** `git ls-files --eol` 显示 `run_cifar10.sh` 的工作副本是 `w-crlf`，在 WSL 里执行会报 `$'\r': command not found`。已新增仓库级 `.gitattributes`，对 `*` 统一 `eol=lf`，并显式声明 `*.sh`、`*.py`、`*.md`、`*.csv` 为 LF，图片与模型权重声明为 binary，避免不同机器上互相污染。
+
 ## 5. FID 独立复核
 
 任务要求用已保存的 50k 样本重算 FID。样本都在各自机器上、`*.npz` 与大文件进不了仓库，跨机传 50k PNG 的渠道也还没定，因此本轮在本机用自己产出的 50k 样本做了两条路径。

@@ -1,7 +1,7 @@
 ==================== PCA_num=4 ====================
 para_name: cifar10-euler-heun-10-yes-yes-0.0001-0.0001-100-0-4999-4-polynomial-0.01-L1-3
 out_dir  : out/cifar10/cifar10-euler-heun-10-yes-yes-0.0001-0.0001-100-0-4999-4-polynomial-0.01-L1-3
-start 2026-12-17 14:33:10
+start 2026-12-17 14:38:45
 [skip] 复用已有 teacher 轨迹: out/traj/cifar10-10-heun-100-0-4999/
 [2/4] search_by_pca (训练坐标)
 Model already exists: ../pas-official/src/cifar10/edm-cifar10-32x32-uncond-vp.pkl
