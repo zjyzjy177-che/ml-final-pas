@@ -1,0 +1,7 @@
+# 高旻昊 · 华硕天选 5 Pro（RTX 4060 Laptop 8GB，16GB 内存）
+# 用途：限制 WSL2 内存，避免 16GB 机器卡死
+# 生效方式：复制为 Windows 用户目录下的 C:\Users\<用户名>\.wslconfig，然后执行 wsl --shutdown 重启 WSL
+# 验证：Ubuntu 里 free -h 显示 Mem 约 7.8Gi、Swap 8.0Gi
+[wsl2]
+memory=8GB
+swap=8GB
