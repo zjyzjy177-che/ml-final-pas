@@ -153,7 +153,7 @@ NFE_SEL=5 RUN_STAGE=pas bash "/mnt/c/Users/li/Desktop/ml-final-pas/03_代码/our
 - `04_实验与日志/附录C_复现日志_模板.md`：日志表追加 12/17 高旻昊两行（E3、E4）
 - `results/raw_logs/E3_gao_baseline_50k.log`、`results/raw_logs/E4_gao_pas_nfe5_50k.log`：原始日志已落盘
 
-commit：`ee015ae feat(gao): add run_nfe_gao.sh and record E3 NFE=5 baseline 50k (FID 49.65)`（已 push 到 `feat/gao-extension`）；E4 记录另起 commit（hash 见汇总表回填）。
+commit：`ee015ae feat(gao): add run_nfe_gao.sh and record E3 NFE=5 baseline 50k (FID 49.65)`（已 push 到 `feat/gao-extension`）；E4 记录另起 commit：`2905e03 feat(gao): record E4 NFE=5 PAS 50k (FID 17.26)`（已 push 到 `feat/gao-extension`）。
 
 ## 8. 下一步
 
