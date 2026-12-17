@@ -2,3 +2,4 @@ id,log_file,fid,fid_2dp,start,end,elapsed_min,status
 E1,results/raw_logs/E1_you_baseline_50k.log,15.6841,15.68,2026-12-16 18:06:24,2026-12-16 19:06:35,60.2,OK
 E2,results/raw_logs/E2_you_pas_50k.log,4.34921,4.35,2026-12-16 19:07:44,2026-12-16 20:54:17,106.5,OK
 Q1,results/raw_logs/day2_you_10k_baseline.log,17.6124,17.61,2026-12-16 17:50:54,2026-12-16 18:03:36,12.7,OK
+E9,results/raw_logs/E9_qu_pca2_50k.log,5.42531,5.43,2026-12-17 11:27:02,2026-12-17 14:23:26,176.4,OK
