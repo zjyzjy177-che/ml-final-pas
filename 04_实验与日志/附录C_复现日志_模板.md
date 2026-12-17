@@ -21,7 +21,7 @@
 | 12/17 | 游政航 | 跑 DDIM baseline NFE=10 | 3h | 显存 OOM | batch 16→8 | `results/E1.csv` / `f6a7b8` |
 | 12/17 | 高旻昊 | 跑 NFE=5 baseline | 2h | FID stats 路径不对 | 改 `ref_path` | `results/E3.csv` / `a7b8c9` |
 | 12/16 | 高旻昊 | 装 WSL2 + 配 `.wslconfig`（8GB 内存）；建 `pas` 环境（torch 2.5.1+cu121）；clone PAS 并跑通 import/GPU 冒烟 | 约3h | WSL 里 clone PAS 报 TLS 超时；conda 未接受条款 | 改用 Git Bash 克隆；`conda tos accept` 后重建环境 | `env/wslconfig_gao.txt`、`logs/day1_gao.md` / `71fcc0e` |
-| 12/17 | 高旻昊 | Day2：按组长 E3–E6 分工写 `run_nfe_gao.sh`（NFE 5/20 × DDIM baseline/PAS 开关、10k 快速检查开关、环境/数据预检）；补装 `click` 等依赖；跑通 10k 快速检查并完成 E3（NFE=5 DDIM baseline 50k，FID 49.6486） | 约4h（E3 实测 41m31s） | 首次运行报 `ModuleNotFoundError: No module named 'click'`；FID 首次自动下载 Inception 权重约 95MB | `pip install click tqdm requests psutil` 后重跑通过；Inception 权重已缓存 `~/.cache/dnnlib`，无需手动下载 | `logs/day2_gao.md`、`03_代码/our_changes/run_nfe_gao.sh`、`results/raw_logs/E3_gao_baseline_50k.log`、`results/nfe.csv` / 【待填】 |
+| 12/17 | 高旻昊 | Day2：按组长 E3–E6 分工写 `run_nfe_gao.sh`（NFE 5/20 × DDIM baseline/PAS 开关、10k 快速检查开关、环境/数据预检）；补装 `click` 等依赖；跑通 10k 快速检查并完成 E3（NFE=5 DDIM baseline 50k，FID 49.6486） | 约4h（E3 实测 41m31s） | 首次运行报 `ModuleNotFoundError: No module named 'click'`；FID 首次自动下载 Inception 权重约 95MB | `pip install click tqdm requests psutil` 后重跑通过；Inception 权重已缓存 `~/.cache/dnnlib`，无需手动下载 | `logs/day2_gao.md`、`03_代码/our_changes/run_nfe_gao.sh`、`results/raw_logs/E3_gao_baseline_50k.log`、`results/nfe.csv` / `ee015ae` |
 | … | … | … | … | … | … | … |
 
 ## 填写说明

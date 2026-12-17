@@ -114,7 +114,7 @@ NFE_SEL=5 RUN_STAGE=baseline bash "/mnt/c/Users/li/Desktop/ml-final-pas/03_代�
 - `04_实验与日志/附录C_复现日志_模板.md`：日志表追加 12/17 高旻昊一行
 - `results/raw_logs/E3_gao_baseline_50k.log`：原始日志已落盘
 
-commit：`【待填】`（feat(gao): ...，已 push 到 `feat/gao-extension`）
+commit：`ee015ae feat(gao): add run_nfe_gao.sh and record E3 NFE=5 baseline 50k (FID 49.65)`（已 push 到 `feat/gao-extension`）
 
 ## 7. 下一步
 
