@@ -193,7 +193,7 @@ nohup env BATCH_SIZE=32 NFE_SEL=20 RUN_STAGE=pas bash "03_代码/our_changes/run
 - `04_实验与日志/附录C_复现日志_模板.md`：日志表追加 12/17 高旻昊三行（E3、E4、E6）
 - `results/raw_logs/E3_gao_baseline_50k.log`、`results/raw_logs/E4_gao_pas_nfe5_50k.log`、`results/raw_logs/E6_gao_pas_nfe20_50k.log`：原始日志已落盘
 
-commit：`ee015ae feat(gao): add run_nfe_gao.sh and record E3 NFE=5 baseline 50k (FID 49.65)`（已 push 到 `feat/gao-extension`）；E4 记录另起 commit：`2905e03 feat(gao): record E4 NFE=5 PAS 50k (FID 17.26)`；E6 记录 commit：`【E6HASH】 feat(gao): record E6 NFE=20 PAS 50k (FID 2.64)`（已 push 到 `feat/gao-extension`）。
+commit：`ee015ae feat(gao): add run_nfe_gao.sh and record E3 NFE=5 baseline 50k (FID 49.65)`（已 push 到 `feat/gao-extension`）；E4 记录另起 commit：`2905e03 feat(gao): record E4 NFE=5 PAS 50k (FID 17.26)`；E6 记录 commit：`2cfb566 feat(gao): record E6 NFE=20 PAS 50k (FID 2.64)`（已 push 到 `feat/gao-extension`）。
 
 ## 9. 下一步
 
