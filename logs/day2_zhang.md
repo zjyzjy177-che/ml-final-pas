@@ -22,6 +22,14 @@
 - 写 `scripts/summarize.py`、`scripts/plot_nfe.py`、`scripts/mac_check.sh`。
 - 报告 5.3 填 E1/E2 实际数字；5.4 差异分析初稿。
 
+## E12 试跑记录（2026-12-17）
+
+- 已 clone 官方 PAS、生成 Mac 版 `sample_by_pca_mac.py`、patched `torch_utils/distributed.py` 为 gloo。
+- checkpoint 下载：先单线程 30–70 KB/s 失败；改 8 线程分段并行（修了脚本里一个串行 bug）后成功，223,173,327 B，pickle 校验通过。
+- **采样完成**：DDIM baseline（`get_pas=no`），1k 张，NFE=10，MPS，3m17s（125 batch，1.58s/batch）。
+- **FID**：1k 张，`pytorch-fid` CPU（scipy 1.18 sqrtm 兼容 patch），**44.906383（约 44.91）**；1k 有限样本偏差大，不能与 50k 的 15.69/15.68 直接比。
+- 备注：E12 是 **DDIM baseline**，不是 PAS；PAS 的 Mac 复核需另跑 teacher trajectory + 坐标搜索，暂未做。详见 `logs/mac_check.md`。
+
 ## 产出 / commit
 
 - 合并 commit：`merge(qu)`、`merge(you)`、`merge(gao)`、`merge(wang)`
