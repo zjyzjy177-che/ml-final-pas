@@ -140,4 +140,4 @@ E11 于 14:33:10 首次启动（被 WSL 回收，见 4.5），14:38:45 重启后
 - [x] FID 复核结论文档 `logs/fid_check.md`
 - [x] 报告 6.2 节 PCA 消融（E9 / E10 / E11 全部数字已填）
 - [x] 本轮产物提交并推送到 `feat/qu-method`
-- [ ] 50k 样本交给张建宇做 E13 的渠道待定（替代方案已就绪：`E9_PCA2_official_inception_stats.npz` + `fid_from_stats.py`，纯 CPU 复算，实测 5.42420）
+- [ ] 50k 样本交给张建宇做 E13 的渠道待定（替代方案已就绪：`E9_PCA2_official_inception_stats.npz` + `fid_from_stats.py`，纯 CPU 复算，实测 5.42420；交接说明见 `08_过程材料/E13交接说明_曲慧怡.md`，状态待发送）
