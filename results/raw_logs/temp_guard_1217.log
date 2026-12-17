@@ -1,0 +1,14 @@
+2026-12-17 13:29:48 guard start (pause>=88C, resume<=80C)
+2026-12-17 17:28:08 heartbeat temp=25C util=52% paused=0
+2026-12-17 20:55:58 heartbeat temp=59C util=99% paused=0
+2026-12-17 21:00:59 heartbeat temp=60C util=99% paused=0
+2026-12-17 21:06:00 heartbeat temp=61C util=52% paused=0
+2026-12-17 21:11:01 heartbeat temp=62C util=70% paused=0
+2026-12-17 21:16:02 heartbeat temp=62C util=42% paused=0
+2026-12-17 21:21:03 heartbeat temp=62C util=80% paused=0
+2026-12-17 21:26:04 heartbeat temp=61C util=99% paused=0
+2026-12-17 21:31:06 heartbeat temp=62C util=95% paused=0
+2026-12-17 21:36:07 heartbeat temp=62C util=59% paused=0
+2026-12-17 21:41:08 heartbeat temp=61C util=99% paused=0
+2026-12-17 21:46:09 heartbeat temp=62C util=99% paused=0
+2026-12-17 21:51:10 heartbeat temp=62C util=99% paused=0
