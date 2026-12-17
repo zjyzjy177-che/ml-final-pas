@@ -12,7 +12,7 @@
 | 项目 | 内容 | 我们要对上的东西 |
 |---|---|---|
 | 数据集 / 模型 | CIFAR-10 32×32、FFHQ 64×64、ImageNet 64×64、LSUN Bedroom 256×256、Stable Diffusion v1.4 512 | 只跑 CIFAR-10 32×32；其余不跑，报告里说明 |
-| 采样器 Solver | DDIM、DPM-Solver-2、DPM-Solver++、DEIS-tAB3、UniPC、iPNDM；PAS 主要展示 DDIM 与 iPNDM | 主结果 DDIM；扩展 iPNDM（高旻昊） |
+| 采样器 Solver | DDIM、DPM-Solver-2、DPM-Solver++、DEIS-tAB3、UniPC、iPNDM；PAS 主要展示 DDIM 与 iPNDM | 主结果 DDIM；扩展 iPNDM（汪汝灵洁）；NFE 曲线（高旻昊） |
 | 评价指标 | FID（越低越好）；CIFAR/FFHQ/ImageNet/LSUN 各采样 50k 张，Stable Diffusion 用 MS-COCO 10k 张 | 50k 张 + `stats/cifar10-32x32.npz` |
 | 训练配置 | Teacher 用 Heun、100 NFE、5k 条轨迹；L1 损失；lr = 1e-2；tol = 1e-4 | `get_tea_traj.py` 的 `tea_NFE=100`、`tea_seeds=0-4999`、`loss_type=L1`、`learning_rate=0.01`、`first/others_time_tau=1e-4` |
 | 时间 schedule | polynomial，p = 7 | `schedule_type="polynomial"`（代码里 p 固定为 7，不去改） |
