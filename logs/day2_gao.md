@@ -4,7 +4,7 @@
 |---|---|
 | 日期 | 2026-12-17 |
 | 成员 | 高旻昊（24281004，分支 `feat/gao-extension`） |
-| 用时 | 约 7 小时（依赖补齐、写运行脚本、10k 快速检查、E3、E4、E6 正式 50k） |
+| 用时 | 约 8 小时（依赖补齐、写运行脚本、10k 快速检查、E3–E6 正式 50k） |
 
 ## 1. 今日任务（组长分工：NFE 曲线 E3–E6）
 
@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|
 | E3 | DDIM baseline | 5 | 50k | 高旻昊 | **完成**（本日志第 5 节） |
 | E4 | DDIM + PAS | 5 | 50k | 高旻昊 | **完成**（本日志第 6 节） |
-| E5 | DDIM baseline | 20 | 50k | 高旻昊 | 待跑 |
+| E5 | DDIM baseline | 20 | 50k | 高旻昊 | **完成**（本日志第 8 节） |
 | E6 | DDIM + PAS | 20 | 50k | 高旻昊 | **完成**（本日志第 7 节） |
 
 要求：先跑 10k 快速检查验证流程，再跑 50k 正式结果；不提交 `stats/`、`checkpoints/`、`data/`、`*.bin`、`pas-official/`；不 force push。
@@ -183,18 +183,58 @@ nohup env BATCH_SIZE=32 NFE_SEL=20 RUN_STAGE=pas bash "03_代码/our_changes/run
 ### 对照说明
 
 - PAS 纵向对比：NFE=5（E4）17.26 → NFE=10（E2）4.35 → **NFE=20（E6）2.64**，随步数增加单调下降、幅度合理；
-- 同 NFE=20 下与 E5（DDIM baseline，待出结果）对比看 PAS 的增益；
+- 同 NFE=20 下与 E5（DDIM baseline，FID 6.06）对比：PAS 把 FID 从 6.06 降到 2.64（约 2.3 倍），增益明显；
 - batch 32 与 batch 16 结果等价：官方脚本用 `StackedRandomGenerator` 为每个 seed 建独立生成器，逐样本独立；E4 与 E6 的 teacher 轨迹搜索初始坐标（55.39 / 55.43）基本一致，交叉验证了这一点。
 
-## 8. 登记
+## 8. E5 正式 50k（DDIM baseline，NFE=20）
 
-- `results/nfe.csv`：`5,49.65,17.26`、`20,,2.64`
-- `04_实验与日志/实验结果汇总表.md`：主表 E3、E4、E6 行填完整；第 6 节快速检查表有 12/17 高旻昊 10k 行（FID 51.36）
-- `04_实验与日志/附录C_复现日志_模板.md`：日志表追加 12/17 高旻昊三行（E3、E4、E6）
-- `results/raw_logs/E3_gao_baseline_50k.log`、`results/raw_logs/E4_gao_pas_nfe5_50k.log`、`results/raw_logs/E6_gao_pas_nfe20_50k.log`：原始日志已落盘
+命令（后台运行，日志重定向保存）：
 
-commit：`ee015ae feat(gao): add run_nfe_gao.sh and record E3 NFE=5 baseline 50k (FID 49.65)`（已 push 到 `feat/gao-extension`）；E4 记录另起 commit：`2905e03 feat(gao): record E4 NFE=5 PAS 50k (FID 17.26)`；E6 记录 commit：`2cfb566 feat(gao): record E6 NFE=20 PAS 50k (FID 2.64)`（已 push 到 `feat/gao-extension`）。
+```bash
+cd ml-final-pas
+nohup env BATCH_SIZE=32 NFE_SEL=20 RUN_STAGE=baseline bash "03_代码/our_changes/run_nfe_gao.sh" > "results/raw_logs/E5_gao_baseline_nfe20_50k.log" 2>&1 &
+```
 
-## 9. 下一步
+配置（脚本打印的 `para_name` 与日志确认）：
 
-1. **E5**（NFE=20 DDIM baseline，50k）：`NFE_SEL=20 RUN_STAGE=baseline`，约 2h；日志 `results/raw_logs/E5_gao_baseline_nfe20_50k.log`，跑完后登记。
+| 项 | 值 |
+|---|---|
+| 方法 | DDIM baseline：`get_pas=no`，`solver=euler`，`num_steps=21`（NFE=20 → steps=NFE+1），`schedule_type=polynomial`，`schedule_rho=7`，`max_order=3`，`use_xT=yes` |
+| 采样数 / seeds | 50000，`--seeds=0-49999`（1563 批 × batch 32） |
+| 硬件 | RTX 4090 24GB（torch 2.5.1+cu121，GPU 0，batch 32） |
+| para_name | `cifar10-euler-heun-20-yes-no-0.0001-0.0001-100-0-4999-4-polynomial-0.01-L1-3` |
+| 输出目录 | `03_代码/pas-official/out/cifar10/cifar10-euler-heun-20-yes-no-0.0001-0.0001-100-0-4999-4-polynomial-0.01-L1-3/` |
+| 原始日志 | `results/raw_logs/E5_gao_baseline_nfe20_50k.log`（431,711 字节） |
+
+### 实测结果
+
+| 项 | 实测 |
+|---|---|
+| 起止 | `start: 2026-12-17 21:52:39` → `end: 22:08:39`，总耗时 **16m00s** |
+| 采样 | `1563/1563 [15:06<00:00, 1.75batch/s]` → `Done.`（约 15 分 06 秒） |
+| FID 阶段 | 加载 `./stats/cifar10-32x32.npz` 与 Inception-v3；`200/200 [00:35<00:00]` → `Calculating FID...`（约 48 秒） |
+| **FID** | **6.06416**（日志输出值；按表规两位为 **6.06**） |
+| 输出图片 | `png count: 50000` |
+| 日志警告 | 仅 NCCL 进程组未 destroy 提示，无害 |
+| 退出/失败 | 无报错（grep `Traceback`/`Error`/`out of memory` 为 0），正常结束 |
+
+### 对照说明
+
+- baseline 纵向对比：NFE=5（E3）49.65 → NFE=10（E1）15.68 → **NFE=20（E5）6.06**，随步数增加单调下降、收益递减；
+- 同 NFE=20 对比 PAS：baseline 6.06 → PAS（E6）2.64，约降 56%（质量约为 baseline 的 2.3 倍）；
+- PAS 与 baseline 曲线：NFE=5 时 49.65 → 17.26、NFE=10 时 15.68 → 4.35、NFE=20 时 6.06 → 2.64，PAS 在三个点均明显优于同 NFE baseline。
+
+## 9. 登记
+
+- `results/nfe.csv`：`5,49.65,17.26`、`10,15.68,4.35`、`20,6.06,2.64`
+- `04_实验与日志/实验结果汇总表.md`：主表 E3–E6 行全部填完整；第 6 节快速检查表有 12/17 高旻昊 10k 行（FID 51.36）
+- `04_实验与日志/附录C_复现日志_模板.md`：日志表追加 12/17 高旻昊四行（E3、E4、E6、E5）
+- `results/raw_logs/E3_gao_baseline_50k.log`、`results/raw_logs/E4_gao_pas_nfe5_50k.log`、`results/raw_logs/E5_gao_baseline_nfe20_50k.log`、`results/raw_logs/E6_gao_pas_nfe20_50k.log`：原始日志已落盘
+
+commit：`ee015ae feat(gao): add run_nfe_gao.sh and record E3 NFE=5 baseline 50k (FID 49.65)`（已 push 到 `feat/gao-extension`）；E4 记录另起 commit：`2905e03 feat(gao): record E4 NFE=5 PAS 50k (FID 17.26)`；E6 记录 commit：`2cfb566 feat(gao): record E6 NFE=20 PAS 50k (FID 2.64)`；E5 记录 commit：【待填】 `feat(gao): record E5 NFE=20 baseline 50k (FID 6.06)`（均已 push 到 `feat/gao-extension`）。
+
+## 10. 下一步
+
+1. E3–E6 四个正式 50k 全部完成，NFE 曲线（baseline 与 PAS 各 3 点）数据已写入 `results/nfe.csv` 与汇总表；
+2. 报告/PPT：可据此画 FID–NFE 曲线（baseline：49.65 → 15.68 → 6.06；PAS：17.26 → 4.35 → 2.64）并写结果分析；
+3. 分支 `feat/gao-extension` 待组长统一合并。
