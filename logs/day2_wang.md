@@ -104,4 +104,4 @@
 - 脚本：`03_代码/our_changes/run_cifar10_wang.sh`、`day2_wang_queue.sh`、`temp_guard.sh`
 - 原始日志：`results/raw_logs/day2_wang_10k_check.log`、`E2b_wang_pas_50k_seed2.log`、`temp_guard_1217.log`
 - 登记：`04_实验与日志/实验结果汇总表.md` E2b 行、`附录C_复现日志_模板.md` 12/17 行
-- commit：`a095285`
+- commit：`a095285`、`4c59426`（E2b）、`3a45a9a`（E7）、`55bb0eb`（E8）
