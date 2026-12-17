@@ -1,0 +1,25 @@
+# 统一换行：仓库内一律 LF，避免 Windows 上 core.autocrlf=true 把 .sh 检出成 CRLF
+# 导致 WSL 里出现 $'\r': command not found
+* text=auto eol=lf
+
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# 二进制，禁止任何转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pkl binary
+*.npz binary
+*.npy binary
+*.bin binary
+*.pth binary
+*.pt binary
+*.ckpt binary
+*.safetensors binary
+*.pdf binary
