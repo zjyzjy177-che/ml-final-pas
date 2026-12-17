@@ -126,6 +126,7 @@ QUICK_10K=1 bash ../our_changes/run_cifar10.sh  # 10k 快速检查：只跑 base
 |---|---|---|
 | `our_changes/solvers.py` | 空占位模块：上游 `ea6951b` 缺 `solvers.py` 但 5 个入口脚本 `import solvers`，由 `PYTHONPATH` 注入解决，不改官方仓库 | 游政航 |
 | `our_changes/run_cifar10.sh` | 官方 `run.sh` 副本：`DATASET_list=("cifar10")`、`get_pas_list=("no" "yes")`、`NFE_list=(10)`、`GPU_INDEX=0`、CIFAR-10 `BATCH_SIZE=16`；开头固定 `PYTHONPATH=03_代码/our_changes`；`QUICK_10K=1` 切 10k baseline 快速检查 | 游政航 |
+| `our_changes/make_samples_fig.py` | 从 E1/E2 真实 50k 输出取固定 seeds 0–7 各 8 张，生成 `figures/samples.png`（2×8 对比）、`figures/samples_baseline.png`、`figures/samples_pas.png`（Pillow，中文用微软雅黑） | 游政航 |
 | `scripts/summarize.py` | 读日志 → CSV → 表 | 张建宇 |
 | `scripts/plot_nfe.py` | 画 NFE–FID 曲线 | 张建宇 |
 | `scripts/plot_samples.py` | 拼采样图 | 汪汝灵洁 |
