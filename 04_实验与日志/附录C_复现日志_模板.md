@@ -21,6 +21,7 @@
 | 12/17 | 游政航 | 跑 DDIM baseline NFE=10 | 3h | 显存 OOM | batch 16→8 | `results/E1.csv` / `f6a7b8` |
 | 12/17 | 高旻昊 | 跑 NFE=5 baseline | 2h | FID stats 路径不对 | 改 `ref_path` | `results/E3.csv` / `a7b8c9` |
 | 12/16 | 高旻昊 | 装 WSL2 + 配 `.wslconfig`（8GB 内存）；建 `pas` 环境（torch 2.5.1+cu121）；clone PAS 并跑通 import/GPU 冒烟 | 约3h | WSL 里 clone PAS 报 TLS 超时；conda 未接受条款 | 改用 Git Bash 克隆；`conda tos accept` 后重建环境 | `env/wslconfig_gao.txt`、`logs/day1_gao.md` / `71fcc0e` |
+| 12/17 | 汪汝灵洁 | 修 numpy→1.26.4、补 lpips、预下 checkpoint(212.8MB) 与 FID stats(32MB)、参数化脚本 `run_cifar10_wang.sh`；10k 快速检查；E2b 第二组 50k（DDIM+PAS，seeds 50000–99999） | 纯计算约 2h（10k 19m + E2b 1h42m） | `torchrun` 不在 PATH；`RUN_STAGE=both` 误用导致 E2b 先白跑 50k baseline；笔记本 S0 待机两次把进程冻结（累计约 8h 空转）；`../results` 相对路径写错 | 脚本内自动补 `~/miniconda3/bin`、失败即 `exit 1`；误跑立即 kill 并清理输出；息屏/睡眠全设“从不”+ 常驻 `SetThreadExecutionState` 防睡；tee 改 `../../results/raw_logs/` | `logs/day2_wang.md`、`results/raw_logs/E2b_wang_pas_50k_seed2.log`（50000 张，FID 4.41942）、`results/raw_logs/day2_wang_10k_check.log`（FID 17.6124，与游政航一致） / `【commit】` |
 | … | … | … | … | … | … | … |
 
 ## 填写说明

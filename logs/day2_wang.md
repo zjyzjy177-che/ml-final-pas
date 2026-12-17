@@ -5,38 +5,80 @@
 | 日期 | 2026-12-17 |
 | 成员 | 汪汝灵洁（24281020） |
 | 分支 | `feat/wang-visual` |
-| 机器 | 荣耀 MagicBook Pro 16，RTX 4060 Laptop 8GB |
+| 机器 | 荣耀 MagicBook Pro 16，RTX 4060 Laptop 8GB（WSL2 Ubuntu 26.04，Python 3.9.20，torch 2.3.1+cu121） |
 
-## 组长批注：先处理这两个问题
+## 1. 组长批注的处理
 
-1. **numpy 版本不兼容（先修再跑）**
-   - 你 Day 1 记录的环境是 `numpy 2.0.2`；PyTorch 2.3.1 是按 NumPy 1.x 编译的，`import torch` / 运行 PAS 可能报：
-     `A module that was compiled using NumPy 1.x cannot be run in NumPy 2.x`。
-   - 曲慧怡日志里也踩过这个坑，她的解决是降级。
-   - 先执行：
-     ```bash
-     pip install numpy==1.26.4
-     python -c "import torch, numpy; print(torch.__version__, numpy.__version__)"
-     ```
-     期望看到 `2.3.1+cu121 1.26.4`。
-2. **分工描述过期（已改，确认一下）**
-   - `notes/experiment.md` 里原写“扩展 iPNDM（高旻昊）”，与最新 4 卡分工不一致；
-   - 组长已改为：**扩展 iPNDM（汪汝灵洁）；NFE 曲线（高旻昊）**。以这个为准。
-
-## 今日任务（Day 2）
-
-- [ ] 修 numpy 后，先跑 10k 快速检查（DDIM，NFE=10，`get_pas=no`，seeds 0-9999）确认环境能出图、FID 能跑
-- [ ] 跑 E2b：DDIM + PAS 第二组 50k（换一组 seeds，日志里记清楚区间；结果表 E2b）
-- [ ] 跑 E7/E8：iPNDM（NFE=10）与 iPNDM + PAS（参考 `03_代码/our_changes/run_cifar10.sh`，改 `METHOD_list=(ipndm)`、`order=3`；先 10k 再 50k）
-- [ ] 采样图/方法流程图（`figures/`）；PPT 草稿继续
-- [ ] 每跑完一个实验：更新 `04_实验与日志/实验结果汇总表.md` + `附录C_复现日志_模板.md` + 原始日志 `results/raw_logs/`
-
-## 遇到的问题与解决（待填）
-
-| 问题 | 解决 |
+| 批注 | 处理 |
 |---|---|
-| 【待填】 | 【待填】 |
+| numpy 2.0.2 与 torch 2.3.1 不兼容，先降级 | 已 `pip install numpy==1.26.4`，`import torch, numpy` → `2.3.1+cu121 1.26.4`，`cuda_available True` |
+| 分工描述过期（iPNDM 归汪、NFE 归高） | 已按最新分工执行：我跑 E2b + E7/E8，NFE 曲线不动 |
 
-## 产出 / commit（待填）
+## 2. 今日完成的实验
 
-- 【待填】
+### 2.1 环境与资源准备
+
+| 项 | 结果 |
+|---|---|
+| numpy | 2.0.2 → **1.26.4**；torch 2.3.1+cu121 导入正常 |
+| 补充依赖 | `lpips 0.1.4`（`search_by_pca.py` 会 import） |
+| checkpoint | `pas-official/src/cifar10/edm-cifar10-32x32-uncond-vp.pkl`，212.8 MB，从 nvlabs CDN 预下载，日志 `Model already exists` |
+| FID stats | `pas-official/stats/cifar10-32x32.npz`，32.0 MB，从 `https://nvlabs-fi-cdn.nvidia.com/edm/fid-refs/cifar10-32x32.npz` 下载 |
+| 新脚本 | `our_changes/run_cifar10_wang.sh`（`SOLVER/ORDER/SEEDS/OUT_TAG` 可覆盖，失败即 exit 1，自动补 `~/miniconda3/bin` 到 PATH）、`our_changes/day2_wang_queue.sh`（E2b→E7→E8 串行，失败即停）、`our_changes/temp_guard.sh`（温度看门狗） |
+
+### 2.2 10k 快速检查（DDIM baseline，NFE=10，seeds 0-9999）
+
+| 项 | 实测 |
+|---|---|
+| 起止 | 11:22:43 → 11:42:09（19m26s，含首次下载 Inception 权重约 7 分钟） |
+| 采样 | 625 批 × 1.07 s/批 ≈ 11 分钟，10000 张 32×32 PNG |
+| **FID** | **17.6124** |
+| 与游政航对比 | 他的 `day2_you_10k_baseline.log` 也是 **17.6124**，完全一致 |
+
+结论：我从 nvlabs CDN 下的 `cifar10-32x32.npz` 与他从 Google Drive 下的**统计口径一致**，采样也是确定性的（同 checkpoint 同 seeds 同 batch 逐位相同）。这是后面能和他 15.68 / 4.35 横向比较的前提。
+
+### 2.3 E2b：DDIM + PAS 第二组 50k（seeds 50000–99999）
+
+| 项 | 实测 |
+|---|---|
+| para_name | `e2b-cifar10-euler-heun-10-yes-yes-0.0001-0.0001-100-0-4999-4-polynomial-0.01-L1-3` |
+| 配置 | CIFAR-10、DDIM(`euler`)、`num_steps=11`(NFE=10)、`max_order=3`、`seeds=50000-99999`、batch=16、PCA_num=4、`use_xT=yes`、polynomial ρ=7 |
+| teacher | Heun 100 NFE、5000 条（seeds 0-4999），tqdm 313 批 × 7.9 s ≈ 41 分钟，产物 705 MB |
+| 坐标 | 需修正的时间点 **4,6,8**（与 E2 一致），search 约 1.5 分钟 |
+| 采样 | 3125 批 × 1.1 s ≈ 57 分钟，**50000 张** 32×32 PNG |
+| FID | **4.41942**（两位 4.42） |
+| 起止 | 11:45:50 → 21:44:28（墙钟含两次系统待机冻结约 8 小时，纯计算 1h42m） |
+
+**与 E2 的对照（本日最有价值的结论）**：
+
+| 实验 | 采样 seeds | FID |
+|---|---|---|
+| E2（游政航） | 0–49999 | 4.34921 |
+| E2b（本机） | 50000–99999 | 4.41942 |
+| 差 | 完全不同样本 | **+0.070** |
+
+说明：PAS 的 FID 在换一组 50k 样本后会有约 **0.07** 的波动，这个幅度**大于**我们与原文（4.37）的差（−0.02）。所以“复现 4.35 vs 原文 4.37”这点差异落在采样噪声里，不能解读为方法差异或实现偏差；报告 5.4 的差异分析应该用这条来收敛“复现成功”的结论。
+
+## 3. 遇到的问题与解决
+
+| 问题 | 现象 | 解决 |
+|---|---|---|
+| `torchrun: command not found` | 直接用 `bash -lc` 跑脚本，没激活 conda，PATH 里没有 `torchrun` | 脚本开头检测：找不到就自动把 `~/miniconda3/bin` 加进 PATH，仍找不到则报错退出 |
+| tee 相对路径写错 | `../results/raw_logs/...` 从 `pas-official/` 看是 `03_代码/results`，目录不存在，`tee` 直接失败 | 改为 `../../results/raw_logs/`（仓库根的 `results/`） |
+| `RUN_STAGE=both` 误用 | E2b 首次启动先跑了一遍 50k baseline，白跑约 1 分钟才发现 | kill 队列、删掉误产生的 `out/cifar10/e2b-...-no-...` 目录与日志，改 `RUN_STAGE=pas` 重跑；队列脚本里已注释这个坑 |
+| 失败被当成成功 | 上面那次 `torchrun` 不存在时，脚本仍打印 `fid done` | 每个 step 加 `|| { echo FAILED; exit 1; }`，队列脚本用 `PIPESTATUS[0]` 判断并中止后续实验 |
+| 笔记本 S0 现代待机冻结进程 | 第一次是 12:20–13:20（我合盖带走，预期内）；第二次是 13:30–20:43，用户没合盖，但 Windows 设了“1 分钟关闭显示”，屏幕一黑就滑进 S0 低电量待机，WSL 进程整体冻结（tqdm 累计时间涨、批次不动） | 关闭显示与睡眠全部设为“从不”（AC+DC），另起常驻 PowerShell 进程每 30 秒调 `SetThreadExecutionState(ES_DISPLAY_REQUIRED\|ES_SYSTEM_REQUIRED)` 硬压住；温度看门狗同步上线 |
+| 高温保护 | — | `temp_guard.sh`：GPU ≥88℃ 连续两次读温 → `SIGSTOP` 暂停训练，≤80℃ → `SIGCONT` 续跑，每 5 分钟记心跳，日志 `results/raw_logs/temp_guard_1217.log` |
+
+## 4. 未完成 / 进行中
+
+- E7（iPNDM baseline，NFE=10，50k，seeds 0-49999）：21:53 开跑，约 22:55 出数
+- E8（iPNDM + PAS，NFE=10，50k）：排队，约 00:45
+- 采样图 / 方法流程图：待 E7/E8 结束后做（E7 的 `out/` 里已有 50k 图可挑）
+
+## 5. 产出 / commit
+
+- 脚本：`03_代码/our_changes/run_cifar10_wang.sh`、`day2_wang_queue.sh`、`temp_guard.sh`
+- 原始日志：`results/raw_logs/day2_wang_10k_check.log`、`E2b_wang_pas_50k_seed2.log`、`temp_guard_1217.log`
+- 登记：`04_实验与日志/实验结果汇总表.md` E2b 行、`附录C_复现日志_模板.md` 12/17 行
+- commit：`【commit】`
