@@ -59,3 +59,21 @@ Calculating FID...
 3. **流程确定性已有直接证据。** E11（本机）与 E2（队友机器）配置完全相同，FID 分别为 4.3516 与 4.34921，相差 0.0024，相对偏差 0.06%。给定 seed 时采样与 FID 计算都可复现，这条重复性偏差比 PCA_num 消融造成的 1.08 上升小三个数量级，因此 E9 的结论可以放心解读为维数效应。
 4. **真正的独立复核交给 E13。** 张建宇在 Mac 上用 CPU 重算已保存的 50k 样本，属于同一实现换机器，能够验证主结果不是脚本或 GPU 的偶然产物。
 5. 若后续需要同源跨实现复核，可在能正常访问 CIFAR-10 的环境里用 pytorch-fid 重算参考统计量，再跑一次 `fid_recheck_qu.py --save_stats`，把两侧统计量对齐。脚本参数已经支持这一用法。
+
+## 8. 给 E13 的轻量交接方案（已完成）
+
+传 5 万张 PNG（约 196 MB）不方便，改传统计量。Inception 特征的一二阶矩就是 FID 的全部输入，只要统计量一致，换机器只算一个 Frechet 距离即可。
+
+已导出 E9 的官方 detector 统计量：`E9_PCA2_official_inception_stats.npz`（33.6 MB，`mu` 2048 维，`sigma` 2048×2048，样本数 50000）。放在项目目录 `chats/2026-12-16/new-chat/` 下，不进仓库。
+
+复算脚本 `03_代码/our_changes/fid_from_stats.py`，只依赖 numpy 与 scipy：
+
+```bash
+python 03_代码/our_changes/fid_from_stats.py \
+  --stats E9_PCA2_official_inception_stats.npz \
+  --ref 03_代码/pas-official/stats/cifar10-32x32.npz
+```
+
+本机实测输出 `FID = 5.42420`，与 GPU 上官方 `fid.py` 的 5.42531 相差 0.0011，相对偏差 0.02%。这点差别来自 `sqrtm` 的数值容差与 float64 累加次序，不影响结论。张建宇在 Mac 上跑同一条命令，如果得到同一个数，就说明 FID 公式与统计量链路都没问题。
+
+（如果想复核采样本身而不只是 FID，仍需传图片；统计量方案只覆盖 FID 计算这一环。）
