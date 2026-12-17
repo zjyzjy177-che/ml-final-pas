@@ -8,7 +8,11 @@
 
 | 日期 | 成员 | 工作内容 | 用时 | 遇到的问题 | 解决方法 | 产出（文件 / commit） |
 |---|---|---|---|---|---|---|
-| 12/16 | 游政航 | 装 WSL2 + CUDA + clone PAS | 5h | torch 版本不匹配 | 重装 cu121 版本 | `logs/day1_you.md` / `a1b2c3` |
+| 12/16 | 游政航 | Day1：检查 WSL2/CUDA、clone 官方 PAS、Windows 原生 GPU 冒烟（2 张，NFE=10） | 约 0.5h（WSL2 待重启后继续） | WSL 虚拟化未启用且无管理员；上游仓库缺 `solvers.py`；首次下载 checkpoint 后 `model_path=None` 报 `TypeError` | `wsl --install --no-distribution` 返回成功、待重启；仓库外临时空 stub 注入 `PYTHONPATH`；重跑一次用已下载的 checkpoint | `logs/day1_you.md`、`03_代码/our_changes/run_cifar10.sh` / `692a0d0` |
+| 12/16 | 游政航 | Day1 续：WSL2（Ubuntu 22.04）建 `pas` 环境（torch 2.3.1+cu121，CUDA 可用）；下载 FID stats；torchrun GPU 冒烟（2 张，NFE=10）；pytorch-fid 2 图冒烟 | 约 1h | WSL 直连下载约 250 KB/s 且访问不到 Windows 代理；官方 `environment.yml` 受 defaults 频道 ToS 阻断，且本机无 nvcc（flash-attn 需编译） | Windows 临时本机中继 18080→7890 仅作下载；按 AGENTS fallback 建 Python 3.9 环境；Linux wheel 在 Windows 预下载后 WSL 离线安装；冒烟 11.148s 出 2 张 32×32 图 | `logs/day1_you.md`、`03_代码/pas-official/stats/cifar10-32x32.npz`（本地忽略） / `4964382` |
+| 12/16 | 游政航 | 固定 `solvers.py` 空占位到仓库、`run_cifar10.sh` 加 `PYTHONPATH` 与 `QUICK_10K=1` 开关、补 README；跑 10k baseline 快速检查（DDIM，NFE=10，batch=16，seeds 0-9999） | 约 0.5h（10k 实测 12m42s） | 全局 git 配的 127.0.0.1:7890 代理已关闭，首次 push 失败 | 用 `git -c http.proxy= -c https.proxy=` 直连 push 成功（未改全局配置）；WSL 下脚本直接跑通，RUN_RC=0 | `logs/day2_you.md`、`results/raw_logs/day2_you_10k_baseline.log`（10000 张，FID 17.6124，快速检查）/ `7866c0d`、`e8093dc` |
+| 12/16 | 游政航 | 跑 E1 baseline 50k 正式结果（DDIM，NFE=10，get_pas=no，seeds 0-49999，batch=16，GPU 0） | 1h0m11s（采样 57m38s） | 无（仅 Pillow DeprecationWarning） | — | `results/raw_logs/E1_you_baseline_50k.log`（50000 张 32×32 PNG，FID 15.6841）/ `068f76a` |
+| 12/16 | 游政航 | 跑 E2 PAS 50k 正式结果（DDIM，NFE=10，get_pas=yes，seeds 0-49999，batch=16，GPU 0；teacher trajectory + search_by_pca + PAS 采样 + fid.py） | 1h46m33s（teacher 38m24s + 采样 59m37s） | 首轮 import 缺 `lpips`；无其他报错 | 在 pas 环境 `pip install lpips`（0.1.4）后 E2 导入通过；官方代码未改 | `results/raw_logs/E2_you_pas_50k.log`（50000 张 32×32 PNG，FID 4.34921）/ `c205905` |
 | 12/16 | 高旻昊 | 装 WSL2 + 配 `.wslconfig` | 4h | 16GB 内存紧张 | 限制 WSL 内存 8GB | `logs/day1_gao.md` / `b2c3d4` |
 | 12/16 | 张建宇 | 建 Git 仓库、README、日志模板 | 3h | — | — | `README.md` / `c3d4e5` |
 | 12/16 | 曲慧怡 | 精读 3.1–3.3，写方法笔记 | 3h | PCA 基向量不理解 | 查教程 + 问组长 | `notes/method.md` / `d4e5f6` |

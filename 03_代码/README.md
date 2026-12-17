@@ -99,13 +99,33 @@ bash run.sh
 - 快速：10k 张，确认能出图、FID 脚本能跑；
 - 正式：50k 张，写进报告。
 
+### 3.4 我们的运行方式（游政航，feat/you-core）
+
+上游 `ea6951b` 的 5 个入口脚本（`sample_by_pca.py`、`sample_by_pca_deis.py`、`search_by_pca.py`、`search_by_pca_deis.py`、`get_tea_traj.py`）第 11 行都有 `import solvers`，但官方仓库没有 `solvers.py`，直接运行会报 `ModuleNotFoundError: No module named 'solvers'`。CIFAR-10 路径实际使用的是 `pas_solvers` / `tea_solvers` / `plug_solvers`，`solvers` 这个名字在入口脚本中未被使用。因此我们新增空占位模块 `03_代码/our_changes/solvers.py`，不改官方仓库任何文件。
+
+在 WSL2 的 `pas` 环境（`~/miniconda3/envs/pas`）下：
+
+```bash
+cd 03_代码/pas-official
+bash ../our_changes/run_cifar10.sh              # 正式：baseline + PAS，各 50k，NFE=10，batch=16
+RUN_STAGE=baseline bash ../our_changes/run_cifar10.sh  # 正式：只跑 E1 baseline（50k，get_pas=no）
+RUN_STAGE=pas bash ../our_changes/run_cifar10.sh       # 正式：只跑 E2 PAS（50k，get_pas=yes）
+QUICK_10K=1 bash ../our_changes/run_cifar10.sh  # 10k 快速检查：只跑 baseline（seeds 0-9999），输出到 out/cifar10/quick10k-*
+```
+
+- `run_cifar10.sh` 开头会自动把 `03_代码/our_changes` 加入 `PYTHONPATH`（无论脚本在 `our_changes/` 下运行，还是被复制到 `pas-official/` 后运行；找不到 `solvers.py` 会直接报错退出），不依赖临时目录。
+- `RUN_STAGE=baseline|pas` 分阶段跑正式 50k（默认 `both`：先 baseline 后 PAS）；E1、E2 各自的 `para_name` 已包含 `get_pas` 标记，输出目录互不覆盖。
+- `QUICK_10K=1` 只用于快速检查：只跑 `get_pas=no`（baseline），`seeds=0-9999`，`para_name` 加 `quick10k-` 前缀、输出目录单独，不会覆盖 50k 正式结果；**10k 结果不得当作正式结果写进报告**。
+- 本机环境与实测记录见 `logs/day1_you.md`、`logs/day2_you.md`；首次运行会自动下载 checkpoint 到 `./src/cifar10/`，FID stats 在 `./stats/cifar10-32x32.npz`（都在被 `.gitignore` 忽略的 `pas-official/` 内，不进仓库）。
+
 ---
 
 ## 4. 我们修改/新增的文件
 
 | 文件 | 说明 | 负责人 |
 |---|---|---|
-| `run.sh` | 改 dataset/NFE/batch/GPU | 游政航 |
+| `our_changes/solvers.py` | 空占位模块：上游 `ea6951b` 缺 `solvers.py` 但 5 个入口脚本 `import solvers`，由 `PYTHONPATH` 注入解决，不改官方仓库 | 游政航 |
+| `our_changes/run_cifar10.sh` | 官方 `run.sh` 副本：`DATASET_list=("cifar10")`、`get_pas_list=("no" "yes")`、`NFE_list=(10)`、`GPU_INDEX=0`、CIFAR-10 `BATCH_SIZE=16`；开头固定 `PYTHONPATH=03_代码/our_changes`；`QUICK_10K=1` 切 10k baseline 快速检查 | 游政航 |
 | `scripts/summarize.py` | 读日志 → CSV → 表 | 张建宇 |
 | `scripts/plot_nfe.py` | 画 NFE–FID 曲线 | 张建宇 |
 | `scripts/plot_samples.py` | 拼采样图 | 汪汝灵洁 |
