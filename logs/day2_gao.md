@@ -13,7 +13,7 @@
 | E3 | DDIM baseline | 5 | 50k | 高旻昊 | **完成**（本日志第 5 节） |
 | E4 | DDIM + PAS | 5 | 50k | 高旻昊 | 待跑 |
 | E5 | DDIM baseline | 20 | 50k | 高旻昊 | 待跑 |
-| E6 | DDIM + PAS | 20 | 50k | 高旻昊 | 待跑（计划分给借到的队友电脑跑） |
+| E6 | DDIM + PAS | 20 | 50k | 高旻昊 | 待跑 |
 
 要求：先跑 10k 快速检查验证流程，再跑 50k 正式结果；不提交 `stats/`、`checkpoints/`、`data/`、`*.bin`、`pas-official/`；不 force push。
 
@@ -120,4 +120,4 @@ commit：`ee015ae feat(gao): add run_nfe_gao.sh and record E3 NFE=5 baseline 50k
 
 1. **E4**（NFE=5 DDIM + PAS，50k）：`NFE_SEL=5 RUN_STAGE=pas`，预计 teacher 约 38m + 搜索约 9m + 采样约 38m + FID 约 3m ≈ 1h25m；日志 `results/raw_logs/E4_gao_pas_nfe5_50k.log`。
 2. **E5**（NFE=20 DDIM baseline，50k）：约 2h；日志 `results/raw_logs/E5_gao_baseline_nfe20_50k.log`。
-3. **E6**（NFE=20 DDIM + PAS，50k）：约 2h50m；计划把操作包（`C:\Users\li\Desktop\发送给队友_E6_操作包\`，含 `E6_操作指南.md`、`run_nfe_gao.sh`、`solvers.py`）发给借到的电脑/队友跑，跑完收回 `E6_gao_pas_nfe20_50k.log` 后登记（硬件列按实际显卡填写）。
+3. **E6**（NFE=20 DDIM + PAS，50k）：约 2h50m；跑完后收回 `E6_gao_pas_nfe20_50k.log` 后登记（硬件列按实际显卡填写）。
