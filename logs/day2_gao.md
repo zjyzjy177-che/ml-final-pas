@@ -4,14 +4,14 @@
 |---|---|
 | 日期 | 2026-12-17 |
 | 成员 | 高旻昊（24281004，分支 `feat/gao-extension`） |
-| 用时 | 约 4 小时（依赖补齐、写运行脚本、10k 快速检查、E3 正式 50k） |
+| 用时 | 约 6 小时（依赖补齐、写运行脚本、10k 快速检查、E3、E4 正式 50k） |
 
 ## 1. 今日任务（组长分工：NFE 曲线 E3–E6）
 
 | ID | 方法 | NFE | 采样数 | 负责人 | 状态 |
 |---|---|---|---|---|---|
 | E3 | DDIM baseline | 5 | 50k | 高旻昊 | **完成**（本日志第 5 节） |
-| E4 | DDIM + PAS | 5 | 50k | 高旻昊 | 待跑 |
+| E4 | DDIM + PAS | 5 | 50k | 高旻昊 | **完成**（本日志第 6 节） |
 | E5 | DDIM baseline | 20 | 50k | 高旻昊 | 待跑 |
 | E6 | DDIM + PAS | 20 | 50k | 高旻昊 | 待跑 |
 
@@ -105,19 +105,57 @@ NFE_SEL=5 RUN_STAGE=baseline bash "/mnt/c/Users/li/Desktop/ml-final-pas/03_代�
 - 原文：CIFAR-10，DDIM，**NFE=10**，50k，FID **15.69**。
 - 本次 E3 是 **NFE=5**（曲线点），不是原文直接对照值，因此不能和 15.69 比高低；
 - 与组内 E1（NFE=10 DDIM baseline，50k，FID 15.68）相比，NFE 从 10 降到 5 后 FID 升到 49.65，符合“步数越少、生成质量越差”的预期；
-- 同 NFE=5 下与 E4（NFE=5 + PAS，待跑）对比才能看出 PAS 在低步数下的提升。
+- 同 NFE=5 下与 E4（NFE=5 + PAS，FID 17.26）对比看 PAS 的提升（见第 6 节）。
 
-## 6. 登记（已完成）
+## 6. E4 正式 50k（DDIM + PAS，NFE=5）
 
-- `results/nfe.csv`：`5,49.65,`（`pas_fid` 待 E4 补）
-- `04_实验与日志/实验结果汇总表.md`：主表 E3 行填完整（41m31s、采样 38m16s、FID 49.65、完成）；第 6 节快速检查表新增 12/17 高旻昊 10k 行（FID 51.36）
-- `04_实验与日志/附录C_复现日志_模板.md`：日志表追加 12/17 高旻昊一行
-- `results/raw_logs/E3_gao_baseline_50k.log`：原始日志已落盘
+命令（Ubuntu `(pas)`，终端目录 `~`，`tee` 存原始日志）：
 
-commit：`ee015ae feat(gao): add run_nfe_gao.sh and record E3 NFE=5 baseline 50k (FID 49.65)`（已 push 到 `feat/gao-extension`）
+```bash
+NFE_SEL=5 RUN_STAGE=pas bash "/mnt/c/Users/li/Desktop/ml-final-pas/03_代码/our_changes/run_nfe_gao.sh" 2>&1 | tee /mnt/c/Users/li/Desktop/ml-final-pas/results/raw_logs/E4_gao_pas_nfe5_50k.log
+```
 
-## 7. 下一步
+配置（脚本打印的 `para_name` 与日志确认）：
 
-1. **E4**（NFE=5 DDIM + PAS，50k）：`NFE_SEL=5 RUN_STAGE=pas`，预计 teacher 约 38m + 搜索约 9m + 采样约 38m + FID 约 3m ≈ 1h25m；日志 `results/raw_logs/E4_gao_pas_nfe5_50k.log`。
-2. **E5**（NFE=20 DDIM baseline，50k）：约 2h；日志 `results/raw_logs/E5_gao_baseline_nfe20_50k.log`。
-3. **E6**（NFE=20 DDIM + PAS，50k）：约 2h50m；跑完后收回 `E6_gao_pas_nfe20_50k.log` 后登记（硬件列按实际显卡填写）。
+| 项 | 值 |
+|---|---|
+| 方法 | DDIM + PAS：`get_pas=yes`，`solver=euler`，`tea_solver=heun`，`num_steps=6`（NFE=5 → steps=NFE+1），`tea_NFE=100`，`tea_seeds=0-4999`，`PCA_num=4`，`use_xT=yes`，`order=3`，`schedule_type=polynomial`，`schedule_rho=7`，`learning_rate=0.01`，`loss_type=L1`，`epochs=1000`，`early_stop=10` |
+| 采样数 / seeds | 50000，`--seeds=0-49999`（3125 批 × batch 16） |
+| 硬件 | RTX 4060 Laptop 8GB（WSL2 + torch 2.5.1+cu121，GPU 0，batch 16） |
+| para_name | `cifar10-euler-heun-5-yes-yes-0.0001-0.0001-100-0-4999-4-polynomial-0.01-L1-3` |
+| 输出目录 | `03_代码/pas-official/out/cifar10/cifar10-euler-heun-5-yes-yes-0.0001-0.0001-100-0-4999-4-polynomial-0.01-L1-3/` |
+| 原始日志 | `results/raw_logs/E4_gao_pas_nfe5_50k.log`（246,085 字节） |
+
+### 实测结果
+
+| 项 | 实测 |
+|---|---|
+| 起止 | `start: 2026-12-17 19:24:57` → `end: 20:58:12`，总耗时 **1h33m15s** |
+| teacher 轨迹 | `313/313 [45:16<00:00, 8.68s/batch]` → `tea_traj done.`（输出 `out/traj/cifar10-5-heun-100-0-4999/`，6 个文件） |
+| PCA 搜索 | `search_by_pca` 完成，坐标 `out/coordinates/cifar10-euler-heun-5-yes-yes-...pkl` 落盘 |
+| PAS 采样 | `3125/3125 [40:57<00:00, 1.24batch/s]` → `Done.` |
+| FID 阶段 | `200/200 [02:29<00:00]` → `Calculating FID...` |
+| **FID** | **17.2585**（原始 4 位小数；按表规两位为 **17.26**） |
+| 输出图片 | `png count: 50000`（子目录 `000000`、`001000`…） |
+| 日志警告 | 仅 NCCL 进程组未 destroy 提示与 Pillow `mode` 参数 DeprecationWarning，无害 |
+| 退出/失败 | 无报错，正常结束 |
+
+### 对照说明
+
+- 同 NFE=5：baseline（E3）FID 49.65 → PAS（E4）FID **17.26**，PAS 在低步数下把质量拉回；
+- 与 E1（NFE=10 baseline，15.68）接近，符合“PAS 用少步数追回多步数质量”的预期；
+- 与 E2（NFE=10 PAS，4.35）相比，NFE=5 仍差一些，等 E5/E6（NFE=20）补齐曲线后一起看趋势。
+
+## 7. 登记
+
+- `results/nfe.csv`：`5,49.65,17.26`
+- `04_实验与日志/实验结果汇总表.md`：主表 E3、E4 行填完整；第 6 节快速检查表有 12/17 高旻昊 10k 行（FID 51.36）
+- `04_实验与日志/附录C_复现日志_模板.md`：日志表追加 12/17 高旻昊两行（E3、E4）
+- `results/raw_logs/E3_gao_baseline_50k.log`、`results/raw_logs/E4_gao_pas_nfe5_50k.log`：原始日志已落盘
+
+commit：`ee015ae feat(gao): add run_nfe_gao.sh and record E3 NFE=5 baseline 50k (FID 49.65)`（已 push 到 `feat/gao-extension`）；E4 记录另起 commit（hash 见汇总表回填）。
+
+## 8. 下一步
+
+1. **E5**（NFE=20 DDIM baseline，50k）：`NFE_SEL=20 RUN_STAGE=baseline`，约 2h；日志 `results/raw_logs/E5_gao_baseline_nfe20_50k.log`。
+2. **E6**（NFE=20 DDIM + PAS，50k）：`NFE_SEL=20 RUN_STAGE=pas`，约 2h50m；日志 `results/raw_logs/E6_gao_pas_nfe20_50k.log`，跑完后登记（硬件列按实际显卡填写）。
