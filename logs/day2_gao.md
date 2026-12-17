@@ -1,0 +1,123 @@
+# Day 2 日志 · 高旻昊（feat/gao-extension）
+
+| 项目 | 内容 |
+|---|---|
+| 日期 | 2026-12-17 |
+| 成员 | 高旻昊（24281004，分支 `feat/gao-extension`） |
+| 用时 | 约 4 小时（依赖补齐、写运行脚本、10k 快速检查、E3 正式 50k） |
+
+## 1. 今日任务（组长分工：NFE 曲线 E3–E6）
+
+| ID | 方法 | NFE | 采样数 | 负责人 | 状态 |
+|---|---|---|---|---|---|
+| E3 | DDIM baseline | 5 | 50k | 高旻昊 | **完成**（本日志第 5 节） |
+| E4 | DDIM + PAS | 5 | 50k | 高旻昊 | 待跑 |
+| E5 | DDIM baseline | 20 | 50k | 高旻昊 | 待跑 |
+| E6 | DDIM + PAS | 20 | 50k | 高旻昊 | 待跑（计划分给借到的队友电脑跑） |
+
+要求：先跑 10k 快速检查验证流程，再跑 50k 正式结果；不提交 `stats/`、`checkpoints/`、`data/`、`*.bin`、`pas-official/`；不 force push。
+
+## 2. 新增运行脚本：`03_代码/our_changes/run_nfe_gao.sh`
+
+复制自 `run_cifar10.sh`（游政航 `feat/you-core`）的流程，**只改配置开关，不改官方 `pas-official` 任何文件、不改算法**：
+
+| 开关 | 取值 | 作用 |
+|---|---|---|
+| `NFE_SEL` | `5` / `20` | 选 NFE=5（E3/E4）或 NFE=20（E5/E6），`steps=NFE+1` |
+| `RUN_STAGE` | `baseline` / `pas` / `both` | baseline→`get_pas=no`（E3/E5）；pas→`get_pas=yes`（E4/E6，先出 teacher 轨迹 + `search_by_pca` + 采样） |
+| `QUICK_10K` | `1` / `0` | `1`：`seeds=0-9999`、`para_name` 加 `quick10k-` 前缀做 10k 快速检查；`0`（默认）：`seeds=0-49999` 正式 50k |
+| `BATCH_SIZE` | 默认 `16` | 8GB 显存；OOM 时改 `8` |
+| `GPU_INDEX` | 默认 `0` | `CUDA_VISIBLE_DEVICES` |
+
+其余超参与 `run_cifar10.sh` 完全一致：`METHOD=euler`、`METHOD_TEA=heun`、`tea_NFE=100`、`tea_seeds=0-4999`、`PCA_num=4`、`use_xT=yes`、`tau=0.0001`、`schedule_type=polynomial`、`schedule_rho=7`、`max_order=3`、`loss_type=L1`、`learning_rate=0.01`、`epochs=1000`、`early_stop=10`、`cal_fid=yes`。
+
+脚本开头自动 `cd` 到 `03_代码/pas-official`、通过 `PYTHONPATH` 加载 `our_changes/solvers.py`（上游 `ea6951b` 缺 `solvers.py` 的占位模块），并做 preflight 检查（torch/CUDA/checkpoint/stats；**当时漏了 `click`/`tqdm`，见第 3 节**）。
+
+## 3. 依赖补齐（`(pas)` 环境）
+
+第一次启动采样即报错退出：
+
+```
+ModuleNotFoundError: No module named 'click'
+```
+
+两段（`sample_by_pca.py`、`fid.py`）都在 `import click` 处直接失败，`png count: 0`，未生成图片。原因是官方 `environment.yml` 列了 `click`，但建环境时只装了 torch/torchvision/numpy/scipy/lpips/pytorch-fid 等，漏了它。
+
+解决（Ubuntu `(pas)` 下）：
+
+```bash
+pip install click tqdm requests psutil -i https://pypi.tuna.tsinghua.edu.cn/simple
+```
+
+实际安装：click 8.1.8、requests 2.32.5、psutil 7.2.2（及依赖 certifi 2026.11.20、charset_normalizer 3.5.3、idna 3.20、urllib3 2.6.3）；tqdm 4.70.1 原已存在。
+
+## 4. 10k 快速检查（NFE=5 DDIM baseline，仅验证流程）
+
+命令（Ubuntu `(pas)`，终端目录 `~`）：
+
+```bash
+QUICK_10K=1 NFE_SEL=5 RUN_STAGE=baseline bash "/mnt/c/Users/li/Desktop/ml-final-pas/03_代码/our_changes/run_nfe_gao.sh"
+```
+
+| 项 | 实测 |
+|---|---|
+| 起止 | `18:20:01` → `18:28:25`，总耗时 **8m24s（504 s）** |
+| 采样 | `625/625 [07:11<00:00, 1.45batch/s]`（10k ÷ batch 16 = 625 批）→ `Done.` |
+| FID | Inception 权重首次自动从 NGC 下载到 `~/.cache/dnnlib`（约 95MB）→ `40/40 [00:34]` → **51.3601** |
+| 输出 | `out/cifar10/quick10k-cifar10-euler-heun-5-yes-no-...`，`png count: 10000` |
+| 日志 | 仅终端输出，**未单独落盘**（不影响正式 E3） |
+
+> 10k 快速检查只是验证流程，FID 偏高（50k 参考统计 + 10k 样本），**不作为正式结果、不写入 `results/nfe.csv`**。
+
+## 5. E3 正式 50k（DDIM baseline，NFE=5）
+
+命令（Ubuntu `(pas)`，终端目录 `~`，`tee` 存原始日志）：
+
+```bash
+NFE_SEL=5 RUN_STAGE=baseline bash "/mnt/c/Users/li/Desktop/ml-final-pas/03_代码/our_changes/run_nfe_gao.sh" 2>&1 | tee /mnt/c/Users/li/Desktop/ml-final-pas/results/raw_logs/E3_gao_baseline_50k.log
+```
+
+实际配置（脚本打印的 `para_name` 与日志确认）：
+
+| 项 | 值 |
+|---|---|
+| 方法 | DDIM baseline：`get_pas=no`，`solver=euler`，`num_steps=6`（NFE=5 → steps=NFE+1），`schedule_type=polynomial`，`schedule_rho=7`，`max_order=3`，`use_xT=yes` |
+| 采样数 / seeds | 50000，`--seeds=0-49999`（3125 批 × batch 16） |
+| 硬件 | RTX 4060 Laptop 8GB（WSL2 + torch 2.5.1+cu121，GPU 0，batch 16） |
+| para_name | `cifar10-euler-heun-5-yes-no-0.0001-0.0001-100-0-4999-4-polynomial-0.01-L1-3` |
+| 输出目录 | `03_代码/pas-official/out/cifar10/cifar10-euler-heun-5-yes-no-0.0001-0.0001-100-0-4999-4-polynomial-0.01-L1-3/` |
+| 原始日志 | `results/raw_logs/E3_gao_baseline_50k.log`（220,846 字节） |
+
+### 实测结果
+
+| 项 | 实测 |
+|---|---|
+| 起止 | `start: 2026-12-17 18:32:02` → `end: 19:13:33`，总耗时 **41m31s** |
+| 采样 | `3125/3125 [38:16<00:00, 1.36batch/s]`（末尾阶段 1.41 batch/s）→ `Done.`（约 38 分 16 秒） |
+| FID 阶段 | 加载 `./stats/cifar10-32x32.npz` 与 Inception-v3（已缓存，未重复下载）；`Calculating statistics for 50000 images... 200/200 [02:29<00:00, 1.34batch/s]`；`Calculating FID...`（FID 阶段共约 3 分 08 秒）|
+| **FID** | **49.6486**（原始 4 位小数；按表规两位为 **49.65**） |
+| 输出图片 | `png count: 50000`（50000 张 PNG，32×32） |
+| 日志警告 | 仅 NCCL 进程组未 destroy（PyTorch 2.4+ 正常提示）与 Pillow `mode` 参数 DeprecationWarning，无害 |
+| 退出/失败 | 无报错，正常结束 |
+
+### 对照说明（照实记录）
+
+- 原文：CIFAR-10，DDIM，**NFE=10**，50k，FID **15.69**。
+- 本次 E3 是 **NFE=5**（曲线点），不是原文直接对照值，因此不能和 15.69 比高低；
+- 与组内 E1（NFE=10 DDIM baseline，50k，FID 15.68）相比，NFE 从 10 降到 5 后 FID 升到 49.65，符合“步数越少、生成质量越差”的预期；
+- 同 NFE=5 下与 E4（NFE=5 + PAS，待跑）对比才能看出 PAS 在低步数下的提升。
+
+## 6. 登记（已完成）
+
+- `results/nfe.csv`：`5,49.65,`（`pas_fid` 待 E4 补）
+- `04_实验与日志/实验结果汇总表.md`：主表 E3 行填完整（41m31s、采样 38m16s、FID 49.65、完成）；第 6 节快速检查表新增 12/17 高旻昊 10k 行（FID 51.36）
+- `04_实验与日志/附录C_复现日志_模板.md`：日志表追加 12/17 高旻昊一行
+- `results/raw_logs/E3_gao_baseline_50k.log`：原始日志已落盘
+
+commit：`【待填】`（feat(gao): ...，已 push 到 `feat/gao-extension`）
+
+## 7. 下一步
+
+1. **E4**（NFE=5 DDIM + PAS，50k）：`NFE_SEL=5 RUN_STAGE=pas`，预计 teacher 约 38m + 搜索约 9m + 采样约 38m + FID 约 3m ≈ 1h25m；日志 `results/raw_logs/E4_gao_pas_nfe5_50k.log`。
+2. **E5**（NFE=20 DDIM baseline，50k）：约 2h；日志 `results/raw_logs/E5_gao_baseline_nfe20_50k.log`。
+3. **E6**（NFE=20 DDIM + PAS，50k）：约 2h50m；计划把操作包（`C:\Users\li\Desktop\发送给队友_E6_操作包\`，含 `E6_操作指南.md`、`run_nfe_gao.sh`、`solvers.py`）发给借到的电脑/队友跑，跑完收回 `E6_gao_pas_nfe20_50k.log` 后登记（硬件列按实际显卡填写）。
