@@ -8,7 +8,7 @@
 | 成员 | 机器 | GPU | 系统 / 环境 | PyTorch | 状态 |
 |---|---|---|---|---|---|
 | 张建宇 | MacBook Air M4，24GB | Apple M4（MPS） | macOS / conda | 2.13.0，MPS=True | 可用 |
-| 曲慧怡 | HP 暗影精灵 10 | RTX 4060 Laptop 8GB | Windows 11 + WSL2 | 【待填】 | 待装 |
+| 曲慧怡 | HP 暗影精灵 10 | RTX 4060 Laptop 8GB | Windows 11 + WSL2（Ubuntu，Python 3.9.25） | 2.3.1+cu121，CUDA=True，sm_89 | 可用（2026-12-16） |
 | 游政航 | i7-13650HX，24GB | RTX 4060 Laptop 8GB | Windows 11 + WSL2 | 【待填】 | 待装 |
 | 高旻昊 | 华硕天选 5 Pro | RTX 4060 Laptop 8GB | Windows 11 + WSL2（内存 8GB 限制） | 【待填】 | 待装 |
 | 汪汝灵洁 | 荣耀 MagicBook Pro 16 | RTX 4060 Laptop 8GB | Windows 11 + WSL2 | 【待填】 | 待装 |
@@ -39,6 +39,25 @@ conda activate pas
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
 pip install pytorch-fid scipy numpy tqdm pillow
 ```
+
+### 2.1 已验证的一键脚本（4 台 4060 通用，推荐）
+
+> 2026-12-16 曲慧怡在 GPU4（HP 暗影精灵 10，RTX 4060 Laptop 8GB）实测通过：torch 2.3.1+cu121，`torch.cuda.is_available()=True`，compute capability 8.9。
+
+```bash
+# 在 WSL2 里，仓库根目录执行
+bash env/setup_wsl_pas.sh
+```
+
+脚本会自动处理三个已知坑：
+
+| 坑 | 现象 | 处理 |
+|---|---|---|
+| conda 通道条款 | `CondaToSNonInteractiveError`，`conda create` 直接退出 | 先 `conda tos accept` pkgs/main、pkgs/r 两个通道 |
+| 清华镜像限速 | cudnn 731MB 跑 24 分钟（229 kB/s） | torch 组只给 `--index-url .../whl/cu121`，nvidia-* 自动走 pypi.nvidia.com（14 MB/s） |
+| numpy 2.x 不兼容 | `import torch` 报 “compiled using NumPy 1.x cannot be run in NumPy 2.x” | 钉 `numpy==1.26.4` |
+
+固定清单：`env/requirements-pas-py39-cu121.txt`（45 个包，可直接 `pip install -r`）。
 
 ## 3. 官方代码与版本（跑完填）
 
