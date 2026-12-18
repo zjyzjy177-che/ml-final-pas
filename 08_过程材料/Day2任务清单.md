@@ -31,12 +31,12 @@
 
 ## 汪汝灵洁
 
-- [ ] **先修 numpy**：你的环境是 `numpy 2.0.2`，`torch 2.3.1` 与 NumPy 2.x 不兼容（曲慧怡踩过）。先执行：
+- [x] **先修 numpy**：你的环境是 `numpy 2.0.2`，`torch 2.3.1` 与 NumPy 2.x 不兼容（曲慧怡踩过）。先执行：
   ```bash
   pip install numpy==1.26.4
   python -c "import torch, numpy; print(torch.__version__, numpy.__version__)"
   ```
-- [ ] **改分工描述**：`notes/experiment.md` 已由组长改为“扩展 iPNDM（汪汝灵洁）；NFE 曲线（高旻昊）”，以最新 4 卡分工为准。
-- [ ] E2b 第二组 50k（换 seeds 区间并在日志记录）；iPNDM E7/E8（参考 `run_cifar10.sh`，改 `METHOD_list=(ipndm)`、`order=3`）
-- [ ] 采样图/方法流程图/PPT 草稿；结果表/日志
+- [x] **改分工描述**：`notes/experiment.md` 已由组长改为“扩展 iPNDM（汪汝灵洁）；NFE 曲线（高旻昊）”，以最新 4 卡分工为准。
+- [x] E2b 第二组 50k（换 seeds 区间并在日志记录）；iPNDM E7/E8（参考 `run_cifar10.sh`，改 `METHOD_list=(ipndm)`、`order=3`）
+- [x] 采样图/方法流程图/PPT 草稿；结果表/日志（`figures/samples_ipndm_vs_pas.png`、`figures/pas_pipeline.png`、`figures/图注.md`；PPT 第 9/12 页全文 + 第 4/8/11/13 页数字）
 - 具体批注见 `logs/day2_wang.md`

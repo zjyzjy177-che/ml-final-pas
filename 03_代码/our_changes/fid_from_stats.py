@@ -22,7 +22,11 @@ def frechet_distance(mu1, sigma1, mu2, sigma2, eps=1e-6):
     sigma2 = np.atleast_2d(np.asarray(sigma2, dtype=np.float64))
 
     diff = mu1 - mu2
-    covmean, _ = scipy.linalg.sqrtm(sigma1.dot(sigma2), disp=False)
+    try:
+        # scipy < 1.14 返回 (sqrtm, errest)；scipy >= 1.14 移除了 disp 参数
+        covmean, _ = scipy.linalg.sqrtm(sigma1.dot(sigma2), disp=False)
+    except TypeError:
+        covmean = scipy.linalg.sqrtm(sigma1.dot(sigma2))
     if not np.isfinite(covmean).all():
         offset = np.eye(sigma1.shape[0]) * eps
         covmean = scipy.linalg.sqrtm((sigma1 + offset).dot(sigma2 + offset))

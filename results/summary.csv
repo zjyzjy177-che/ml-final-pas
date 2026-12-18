@@ -1,7 +1,16 @@
 id,log_file,fid,fid_2dp,start,end,elapsed_min,status
+E10,results/raw_logs/E10_qu_pca3_50k.log,5.09282,5.09,2026-12-17 22:20:12,2026-12-17 23:34:07,73.9,OK
+E11,results/raw_logs/E11_qu_pca4_50k.log,4.3516,4.35,2026-12-17 14:38:45,2026-12-17 15:56:57,78.2,OK
 E1,results/raw_logs/E1_you_baseline_50k.log,15.6841,15.68,2026-12-16 18:06:24,2026-12-16 19:06:35,60.2,OK
 E2,results/raw_logs/E2_you_pas_50k.log,4.34921,4.35,2026-12-16 19:07:44,2026-12-16 20:54:17,106.5,OK
-Q1,results/raw_logs/day2_you_10k_baseline.log,17.6124,17.61,2026-12-16 17:50:54,2026-12-16 18:03:36,12.7,OK
+E2b,results/raw_logs/E2b_wang_pas_50k_seed2.log,4.41942,4.42,2026-12-17 11:45:50,2026-12-17 21:44:28,598.6,OK
+E3,results/raw_logs/E3_gao_baseline_50k.log,49.6486,49.65,,,,OK
+E4,results/raw_logs/E4_gao_pas_nfe5_50k.log,17.2585,17.26,,,,OK
+E5,results/raw_logs/E5_gao_baseline_nfe20_50k.log,6.06416,6.06,,,,OK
+E6,results/raw_logs/E6_gao_pas_nfe20_50k.log,2.6393,2.64,,,,OK
+E7,results/raw_logs/E7_wang_ipndm_baseline_50k.log,3.69289,3.69,2026-12-17 21:44:28,2026-12-17 22:38:25,54.0,OK
+E8,results/raw_logs/E8_wang_ipndm_pas_50k.log,2.82699,2.83,2026-12-17 22:38:25,2026-12-17 23:45:40,67.2,OK
 E9,results/raw_logs/E9_qu_pca2_50k.log,5.42531,5.43,2026-12-17 11:27:02,2026-12-17 14:23:26,176.4,OK
-E11,results/raw_logs/E11_qu_pca4_50k.log,4.3516,4.35,2026-12-17 14:38:45,2026-12-17 15:56:57,78.2,OK
-E10,results/raw_logs/E10_qu_pca3_50k.log,5.09282,5.09,2026-12-17 22:20:12,2026-12-17 23:34:07,73.9,OK
+Q1,results/raw_logs/day2_wang_10k_check.log,17.6124,17.61,2026-12-17 11:22:43,2026-12-17 11:42:09,19.4,OK
+Q1,results/raw_logs/day2_you_10k_baseline.log,17.6124,17.61,2026-12-16 17:50:54,2026-12-16 18:03:36,12.7,OK
+temp_guard_1217,results/raw_logs/temp_guard_1217.log,,,,,,NO_FID
