@@ -179,3 +179,53 @@ search done.
 - 与原文两处差异都在 0.01–0.02 级别且略低（更好）；本次为单 seed（seed 0）单次运行，未做多次重复或方差估计；FID 由官方 `fid.py` 对 `stats/cifar10-32x32.npz` 计算，未使用 `pytorch-fid`。
 - 登记：`04_实验与日志/实验结果汇总表.md` 的 E2 行已填入（采样 50k、Seed 0、RTX 4060 8GB、`1h46m33s（teacher 38m24s + 采样 59m37s）`、FID `4.35`、日志与 commit、状态 `完成`）；附录 C 已追加 12/16 一行。
 - 官方 `pas-official` tracked 文件未修改；checkpoint、stats、teacher traj（约 704 MB）、coordinates、50k 采样输出都保留在被 `.gitignore` 忽略的 `pas-official/` 内，不进入 git。
+
+## 7. Day 2（2026-12-17）：同步 main、图 2 采样对比图、NFE/iPNDM 配置核对
+
+### 7.1 同步 main
+
+- 受限沙箱下 git credential helper 起不来、网络也不通；换完整权限后走代理执行 `git -c http.proxy=http://127.0.0.1:7890 -c https.proxy=http://127.0.0.1:7890 fetch origin` 成功：origin/main 由 `9cc48fa` 更新到 `54d810f`，同时更新了 `origin/feat/gao-extension`、`origin/feat/qu-method`、`origin/feat/wang-visual`。
+- `git merge origin/main --no-edit` → `Fast-forward 983d5cc..54d810f`，无冲突；合并后本地 HEAD `54d810f`（合并了 4 条成员分支及组长 E12 等提交）。随后 git push 到 `feat/you-core`。
+- Day2 任务清单已读到：`08_过程材料/Day2任务清单.md`；游政航两项 = 采样图各 8 张 + 协助高/汪核对 NFE/iPNDM 配置。
+- 工作区里有一个未跟踪文件 `04_实验与日志/差异分析与图2说明_游政航_初稿.md`（非本任务生成，未改动、未提交）。
+
+### 7.2 图 2 采样对比图（真实 E1/E2 50k 输出，各 8 张）
+
+- 脚本：`03_代码/our_changes/make_samples_fig.py`（Pillow + 微软雅黑 `C:/Windows/Fonts/msyh.ttc` / `msyhbd.ttc`）；运行命令：
+
+```powershell
+D:\Anaconda\python.exe 03_代码\our_changes\make_samples_fig.py
+```
+
+- **取图口径：固定 seeds 0–7，每组 8 张，不挑选、不重采样、不修改内容**；两组同 seed 对应同初始噪声，逐列可对照。源文件：
+  - E1 baseline：`03_代码/pas-official/out/cifar10/cifar10-euler-heun-10-yes-no-0.0001-0.0001-100-0-4999-4-polynomial-0.01-L1-3/000000/000000.png` … `000007.png`（8 张，均 32×32 RGB）。
+  - E2 PAS：`03_代码/pas-official/out/cifar10/cifar10-euler-heun-10-yes-yes-0.0001-0.0001-100-0-4999-4-polynomial-0.01-L1-3/000000/000000.png` … `000007.png`（8 张，均 32×32 RGB）。
+  - 已核验 16 个源文件全部存在、PIL 均为 32×32 RGB；E1/E2 同 seed 的 MD5 均不同（真实不同样本）；逐张源路径由脚本运行时打印。
+- 输出（`figures/`）：
+  - `figures/samples.png`：1710×556，102,779 B；2 行×8 列，上行 DDIM baseline（FID 15.68），下行 DDIM + PAS（FID 4.35）；列标 seed 0–7，行标含 FID/NFE=10/CIFAR-10·50k run，底部注明来源与放大方式。
+  - `figures/samples_baseline.png`：1458×300，47,934 B；baseline 8 张单图。
+  - `figures/samples_pas.png`：1458×300，51,070 B；PAS 8 张单图。
+  - 展示方式：32×32 原图最近邻（NEAREST）放大 5 倍到 160×160，仅展示不改内容。已用图片查看核对：中文正常、无裁切/豆腐块，8 列对齐、seed 标签完整。
+- 报告占位：`02_报告/报告初稿.md` 图 2 写的是 `figures/samples.png`，与产出一致（报告正文/图注由 Writer/组长负责，本任务未改正文）。供 Writer 使用的口径：各 8 张、固定 seeds 0–7、未挑选；图注可写「DDIM baseline 与 DDIM＋PAS 的 CIFAR-10 采样结果对比（各 8 张，NFE=10，seeds 0–7，固定种子未挑选）」。
+- 16 张只作定性展示，不能据此判断 FID；定量结论仍以 E1/E2 的 FID（15.68 / 4.35）为准。
+
+### 7.3 NFE / iPNDM 配置核对（高旻昊、汪汝灵洁）
+
+- 已 fetch 检查 `origin/feat/gao-extension`、`origin/feat/wang-visual`：相对 main 暂无 Day2 新增配置提交（最新仍是 Day1 的 env/log 提交），无法逐行核对二人脚本；以下按 Day2 清单 + 官方代码 + 我们实测给出，详见独立文档 `04_实验与日志/配置核对_NFE与iPNDM_游政航.md`。
+- **给高旻昊（E3–E6，NFE=5/20）**：
+  - E1/E2 已完成 NFE=10 的 50k；E3–E6 只需 NFE=5 与 20。把副本 `NFE_list` 改 `(5)` / `(20)` 分两次跑，不要 `(5 10 20)` 一口气跑（会重复 NFE=10，多耗约 3 小时）。
+  - 先 `QUICK_10K=1` 快速检查（只跑 baseline，输出 `quick10k-...` 不混入 50k），再 `RUN_STAGE=baseline`（E3/E5）、`RUN_STAGE=pas`（E4/E6）。官方入口对 NFE=5/20 无额外限制；`steps=$((NFE+1))` 自动为 6/21，不要手改；teacher 目录按 NFE 分开，重复跑时 `get_tea_traj` 发现目录存在会直接退出复用。
+  - `results/nfe.csv` 已预留 `5,,` 与 `20,,`：分别填 `5,<E3 两位>,<E4 两位>`、`20,<E5 两位>,<E6 两位>`；`10,15.68,4.35` 不动；之后由张建宇重画曲线。
+- **给汪汝灵洁（E2b、E7/E8）**：
+  - 先 `pip install numpy==1.26.4 lpips==0.1.4`（`search_by_pca.py` 第 23 行无条件 `import lpips`，缺它 E8 训练阶段报 `ModuleNotFoundError: No module named 'lpips'`，我们实测踩过）。
+  - E2b：`para_name` 不含采样 seeds，只改 seeds 会写入 E2 同一输出目录 → `fid.py` 的 `assert len(dataset_obj) in [10000, 30000, 50000]` 失败或混样本；必须加 `SEEDS_RANGE` 与 `RUN_TAG=e2b` 前缀（文档给两行补丁与命令）或改 `para_name`。方案 A 只换采样 seeds（如 50000-99999）并复用 E2 的 teacher traj；方案 B 同时换 `tea_seeds_list` 独立训练；选哪种要在日志写明。
+  - E7/E8：官方 `sample_by_pca.py --solver`、`search_by_pca.py --plug_solver`、`get_tea_traj.py --plug_solver` 的 choice 均含 `ipndm`；`pas_solvers.ipndm_sampler` / `plug_solvers.ipndm_step` 要求 `1<=max_order<=4`，`order_list=(3)` 合法。副本里 `METHOD_list=(ipndm)`，`METHOD_TEA_list=(heun)`、`order_list=(3)`、`NFE_list=(10)`、`get_pas_list=("no" "yes")` 不变；`RUN_STAGE=baseline` 跑 E7、`RUN_STAGE=pas` 跑 E8。
+  - E8 的 teacher 目录 `out/traj/cifar10-10-heun-100-0-4999/` 与 E2 相同，`get_tea_traj` 见目录存在直接退出、复用 E2 的 teacher（约省 38 分钟）；`para_name` 含 ipndm，输出与坐标不覆盖 E1/E2。
+- **共同防坑**：不要直接 `bash run.sh`（缺 `solvers.py` 会报 `ModuleNotFoundError: No module named 'solvers'`，用 `../our_changes/run_cifar10.sh` 或设 `PYTHONPATH=03_代码/our_changes`）；stats 在 `./stats/cifar10-32x32.npz`；首次 checkpoint 下载后上游返回 `None` 报 `TypeError: expected string or bytes-like object, got 'NoneType'`，再跑一次即可；10k 与 50k 输出目录必须分开；NFE=20 的 PAS 50k 采样约 2 小时级，先 10k、后台跑。
+- 未解决：高/汪的 Day2 实际配置尚未 push，等他们推送后可再逐行复核；本任务未改任何他人分支。
+
+### 7.4 产出与提交
+
+- 新增：`figures/samples.png`、`figures/samples_baseline.png`、`figures/samples_pas.png`、`03_代码/our_changes/make_samples_fig.py`、`04_实验与日志/配置核对_NFE与iPNDM_游政航.md`。
+- 修改：`logs/day2_you.md`（本节）、`04_实验与日志/附录C_复现日志_模板.md`（追加 12/17 一行）、`03_代码/README.md`（文件表加出图脚本）。
+- 未改：`02_报告/报告初稿.md`（图 2 占位已指向 `figures/samples.png`）、结果表 E1/E2 行、任何他人分支；未提交 stats/checkpoint/pas-official/out。
