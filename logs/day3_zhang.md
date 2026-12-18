@@ -28,9 +28,18 @@
   - 6.3 分析（NFE、iPNDM、PCA 维数）；
   - 摘要、结论去掉扩展实验占位符。
 
+## E13 已完成（2026-12-18）
+
+- 曲慧怡发来 E9/E11 两份统计量（Downloads），已复制到 `04_实验与日志/E13_stats/`（`.npz` 被 ignore，不进 git）。
+- E9 MD5 `e4f868e1e811562633e0e9ce2a009e87` 与交接说明一致。
+- 修复 `fid_from_stats.py` 对 scipy 1.18 的兼容（`sqrtm(..., disp=False)` 旧接口）。
+- 运行结果（`results/raw_logs/E13_zhang_cpu_fid.log`）：
+  - E9 复算 **5.42420** vs 官方 5.42531（差 0.0011）；
+  - E11 复算 **4.35079** vs 官方 4.3516（差 0.0008）。
+- 已回填结果表 E13、报告 5.6、`logs/mac_check.md`。
+
 ## 还没完成的
 
-- **E13**：曲慧怡的交接说明已合并，但 33.6MB 的 `E9_PCA2_official_inception_stats.npz` 还没发到 Mac；拿到后跑
-  `python 03_代码/our_changes/fid_from_stats.py --stats <路径> --ref 03_代码/pas-official/stats/cifar10-32x32.npz`。
 - 游政航的 `配置核对_NFE与iPNDM_游政航.md` 写在高/汪 push 之前，需补 5 分钟复核（高/汪的脚本现在已在 main）。
-- 报告 Markdown 还需通读、补图表/参考文献格式（等老师格式再套 docx/PDF）。
+- 5 份个人贡献声明 + 分工表签字（约定下周一上课聚齐签）。
+- 报告 Markdown 还需通读、补图表/参考文献格式（等老师格式再套 docx/PDF）；最终 zip 未打。
