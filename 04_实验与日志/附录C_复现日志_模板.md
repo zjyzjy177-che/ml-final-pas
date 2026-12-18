@@ -21,6 +21,8 @@
 | 12/17 | 游政航 | 跑 DDIM baseline NFE=10 | 3h | 显存 OOM | batch 16→8 | `results/E1.csv` / `f6a7b8` |
 | 12/17 | 高旻昊 | 跑 NFE=5 baseline | 2h | FID stats 路径不对 | 改 `ref_path` | `results/E3.csv` / `a7b8c9` |
 | 12/16 | 高旻昊 | 装 WSL2 + 配 `.wslconfig`（8GB 内存）；建 `pas` 环境（torch 2.5.1+cu121）；clone PAS 并跑通 import/GPU 冒烟 | 约3h | WSL 里 clone PAS 报 TLS 超时；conda 未接受条款 | 改用 Git Bash 克隆；`conda tos accept` 后重建环境 | `env/wslconfig_gao.txt`、`logs/day1_gao.md` / `71fcc0e` |
+| 12/17 | 曲慧怡 | Day2：写 PCA 消融驱动脚本并跑 E9（PCA_num=2）与 E11（PCA_num=4），NFE=10，各 50k；写 FID 跨实现复核脚本并跑通；写报告 2、3、4 节与 6.2 节初稿 | 约 6h（E9 2h56m24s，E11 1h18m12s） | 首次启动报 `TypeError: expected string or bytes-like object`（首次下载 checkpoint 后 `model_path` 返回 None）；E11 首启被 WSL 会话回收；并行的安装/下载把采样拖到数百 s/batch；pytorch-fid 与官方 `fid.py` 同一批图相差 8.42；`core.autocrlf` 把 `.sh` 检出成 CRLF | 重跑一次即通过；改为由常驻会话托管前台运行；停止并行重任务；确认两实现预处理与网络权重不同、跨实现 FID 不可直接比，正式表只认官方 `fid.py`；加 `.gitattributes` 统一 LF | `results/raw_logs/E9_qu_pca2_50k.log`（5.42531）、`results/raw_logs/E11_qu_pca4_50k.log`（4.3516，与 E2 的 4.34921 相差 0.0024）、`03_代码/our_changes/run_pca_ablation.sh`、`03_代码/our_changes/fid_recheck_qu.py`、`logs/day2_qu.md`、`logs/fid_check.md`、`02_报告/sections/06_2_PCA维数消融_曲慧怡.md` / `e4ec1a0` |
+| 12/17 晚 | 曲慧怡 | 补跑 E10（PCA_num=3，NFE=10，50k），三档维数消融得到单调曲线 | 约 1h14m | 无新问题，复用 teacher 轨迹一次通过；修正点仍为 4、6、8 | 实测 4 比 3 好 0.74、3 比 2 好 0.33，与原文“3 至 4 个略好”不符，报告按实测改写 | `results/raw_logs/E10_qu_pca3_50k.log`（FID 5.09282）、`02_报告/sections/06_2_PCA维数消融_曲慧怡.md` / `d9f1b81` |
 | … | … | … | … | … | … | … |
 
 ## 填写说明
