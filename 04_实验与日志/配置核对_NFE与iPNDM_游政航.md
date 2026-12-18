@@ -3,7 +3,9 @@
 > 核对人：游政航（Coder 协助）；核对日期：2026-12-17。
 > 依据：`main@54d810f` 的 `08_过程材料/Day2任务清单.md`、`AGENTS.md`、`03_代码/our_changes/run_cifar10.sh`、官方 `03_代码/pas-official/run.sh` 与入口脚本（HEAD `ea6951b`）、`results/nfe.csv`、`logs/day1_gao.md`、`logs/day1_wang.md`、`logs/day2_wang.md`、`env/requirements-pas-py39-cu121.txt`。
 >
-> **现状说明**：fetch 后 `origin/feat/gao-extension`、`origin/feat/wang-visual` 相对 main 没有新的 E3–E8 配置提交（仍只有 Day1 的环境/日志提交），所以无法逐行核对他们的脚本；下面是按任务清单与官方代码做的逐项检查、结论和可直接使用的命令/补丁。没有改任何人的分支。
+> **现状说明（12/17）**：fetch 后 `origin/feat/gao-extension`、`origin/feat/wang-visual` 相对 main 没有新的 E3–E8 配置提交（仍只有 Day1 的环境/日志提交），所以无法逐行核对他们的脚本；下面是按任务清单与官方代码做的逐项检查、结论和可直接使用的命令/补丁。没有改任何人的分支。
+>
+> **12/18 复核更新**：两人脚本已并入 `origin/main`（`205a972`），逐行复核结论见文末「五、12/18 复核：脚本已并入 main」，以下一至四节保留为当时的核对记录。
 
 ## 一、两人共同要做的 4 件事
 
@@ -130,3 +132,30 @@ RUN_STAGE=pas bash ./run_cifar10_wang.sh 2>&1 | tee ../results/raw_logs/E8_wang_
 5. **不要提交大文件**：`out/`、`out/traj/`、`out/coordinates/`、`stats/`、`src/`（checkpoint）都在 `.gitignore` 忽略的 `03_代码/pas-official/` 内；只提交日志、结果表、附录、figures、脚本。
 6. **不要改官方核心算法**：只动 `run.sh` 配置副本；如果改了脚本，记录改了什么、为什么。
 7. **耗时**：NFE=20 的 PAS 50k 采样约 2 小时级，teacher 约 40 分钟；iPNDM PAS 的 teacher 复用 E2（若同 tea_seeds）可省 38 分钟；请用后台作业、先 10k 快速检查，不要卡在前台。
+
+## 五、12/18 复核：脚本已并入 main
+
+> 复核人：游政航；日期：2026-12-18。
+> 基准：本地 fetch 到的 `origin/main@205a972`（只读 `git show`，未合并、未改任何分支、未改脚本）。
+
+### 5.1 高旻昊：`03_代码/our_changes/run_nfe_gao.sh`
+
+- `NFE_SEL` 只接受 `5` 或 `20`（其它值直接报错退出），不会把 NFE=10 的 E1/E2 重跑。
+- `RUN_STAGE=baseline` → `get_pas_list=("no")`（E3/E5）；`RUN_STAGE=pas` → `("yes")`（E4/E6）；不填时正式跑 both、10k 只跑 baseline。
+- 正式 `seeds=0-49999`；`QUICK_10K=1` 用 `0-9999` 且 `para_name` 加 `quick10k-` 前缀，10k 与 50k 目录分开。
+- `BATCH_SIZE`、`GPU_INDEX` 可由环境变量覆盖，默认 16 / 0；`METHOD=euler`、`METHOD_TEA=heun`、`PCA_num=4`、`tea_NFE=100`、`tea_seeds=0-4999`、`steps=$((NFE+1))`，与 `run_cifar10.sh` 一致。
+- 运行前 preflight 检查 `torch/torchvision/numpy/lpips/scipy`、CUDA、checkpoint 与 `stats/cifar10-32x32.npz`；跑完打印 `png count`。
+- 与第 3.1 节的要求一致：`PYTHONPATH` 注入 `our_changes/solvers.py`，官方代码未改。
+
+### 5.2 汪汝灵洁：`03_代码/our_changes/run_cifar10_wang.sh`
+
+- `SOLVER` 可设 `euler|ipndm`（E2b 用 euler，E7/E8 用 ipndm），`ORDER` 默认 3，并把 `--max_order=3` 传给 `search_by_pca.py` 与 `sample_by_pca.py`；`NFE_list=(10)`。
+- `SEEDS` 可覆盖（E2b 用 `50000-99999`），`QUICK_SEEDS` 默认 `0-9999`；`OUT_TAG=e2b|e7|e8` 给 `para_name` 加前缀，输出目录与坐标文件都和 E2 分开。
+- `BATCH_SIZE=16`、`GPU_INDEX=0`、`tea_NFE_list=(100)`、`tea_seeds_list=(0-4999)`、`PCA_num_list=(4)`，与 E1/E2 口径一致。
+- 脚本自动把 `our_changes` 加进 `PYTHONPATH`；找不到 `torchrun` 时自动把 `$HOME/miniconda3/bin` 加进 `PATH`。
+
+### 5.3 结果与图 3 数字核对
+
+- `results/nfe.csv` 与结果表 E3–E6 一致：NFE=5 为 `49.65 / 17.26`，NFE=10 为 `15.68 / 4.35`，NFE=20 为 `6.06 / 2.64`；E7 `3.69`、E8 `2.83`、E2b `4.42` 已入表。
+- 口径提醒：结果表记录 E5/E6 在 RTX 4090 24GB、batch 32 下跑（脚本支持环境变量覆盖），与 E1–E4 的 4060/batch 16 不同；报告与 PPT 引用这两组时应注明硬件/batch 差异。
+- 遗留事实核对：E8 复用了 E2/E2b 的 teacher 轨迹（结果表耗时栏已写明「复用 E2b teacher 轨迹」），与 3.3 节「teacher 目录不含 METHOD」的判断一致。
