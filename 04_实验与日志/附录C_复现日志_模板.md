@@ -25,6 +25,7 @@
 | 12/17 | 汪汝灵洁 | 跑 E7 扩展实验：iPNDM baseline（NFE=10，50k，seeds 0-49999，`SOLVER=ipndm ORDER=3`） | 54m（采样 53m35s + FID 2m） | 无报错；需确认 iPNDM 与 DDIM 的 `max_order` 语义不同（iPNDM 用 3 阶历史，不能用 2） | — | `results/raw_logs/E7_wang_ipndm_baseline_50k.log`（50000 张，FID 3.69289，原文 3.69）/ `3a45a9a` |
 | 12/17 | 汪汝灵洁 | 跑 E8 扩展实验：iPNDM + PAS（NFE=10，50k，seeds 0-49999，复用 E2b 的 Heun-100 teacher 轨迹） | 1h07m（search 10m + 采样 54m + FID 2m） | 需先确认 teacher 轨迹能否跨 solver 复用（命名不含 solver，有共名风险） | 查日志确认 `tea_traj already exists` 且 teacher 只由 dataset/NFE/方法/种子决定，属官方预期行为，不是错误复用 | `results/raw_logs/E8_wang_ipndm_pas_50k.log`（50000 张，FID 2.82699，原文 2.84；修正点仅 6、8）/ `55bb0eb` |
 | 12/17 | 汪汝灵洁 | 做图与 PPT：iPNDM baseline vs PAS 采样对照面板（含归一化修正量行）、PAS 六步流程图；填 PPT 第 9/12 页（自己两页）与第 4/8/11/13 页数字；写 `figures/图注.md` | 约 1h（含三版改版：文字溢出、差异行全黑、图注截断） | 首次排版文字溢出边框、行标签被裁、差异图 ×4 放大后仍全黑 | 写按像素宽度自动折行的 `wrap()` 并按各图自身最大值归一化差异行；核算后确认最大 Δ 仅 5–11/255，属真实结果而非作图错误 | `figures/samples_ipndm_vs_pas.png`、`figures/pas_pipeline.png`、`figures/图注.md`、`03_代码/our_changes/make_figs_wang.py`、`06_PPT与汇报/PPT逐页内容与讲稿.md` / `69f4682` |
+| 12/18 | 汪汝灵洁 | 补全个人贡献声明（含问题/解决）；核对 PPT 第 9/12 页图与讲稿并掐表压缩；写两页答辩卡 | 约 1.5h | 讲稿超时：第 9 页 149 字（≈37s，配额 25s）、第 12 页 198 字（≈50s，配额 35s），合计超约 25s；声明模板里分工写成"PCA 消融 E9/E11"，与实际（E2b + E7/E8）不符 | 按 4 字/秒重写主稿（105 字 / 132 字），细节移入"备用（不问不讲）"+ 预设追问表；按日志与 commit 重写声明，纠正分工条目 | `05_分工与贡献/附录B_个人贡献声明_汪汝灵洁.md`、`06_PPT与汇报/PPT逐页内容与讲稿.md`、`06_PPT与汇报/汪汝灵洁_第9-12页_答辩卡.md` / `【commit】` |
 | … | … | … | … | … | … | … |
 
 ## 填写说明
