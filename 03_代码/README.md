@@ -126,6 +126,10 @@ QUICK_10K=1 bash ../our_changes/run_cifar10.sh  # 10k 快速检查：只跑 base
 |---|---|---|
 | `our_changes/solvers.py` | 空占位模块：上游 `ea6951b` 缺 `solvers.py` 但 5 个入口脚本 `import solvers`，由 `PYTHONPATH` 注入解决，不改官方仓库 | 游政航 |
 | `our_changes/run_cifar10.sh` | 官方 `run.sh` 副本：`DATASET_list=("cifar10")`、`get_pas_list=("no" "yes")`、`NFE_list=(10)`、`GPU_INDEX=0`、CIFAR-10 `BATCH_SIZE=16`；开头固定 `PYTHONPATH=03_代码/our_changes`；`QUICK_10K=1` 切 10k baseline 快速检查 | 游政航 |
+| `our_changes/run_pca_ablation.sh` | PCA 维数消融驱动脚本（E9/E11）：`PCA_NUM_LIST` 循环 PCA_num；`SKIP_TEACHER=1` 复用 teacher 轨迹（轨迹目录与 PCA_num 无关）；其余超参与 E1/E2 完全一致，保证可比；缺 `stats/cifar10-32x32.npz` 时给出下载命令 | 曲慧怡 |
+| `our_changes/fid_recheck_qu.py` | FID 独立复核：用 `pytorch-fid 0.3.0` 的 InceptionV3 实现（区别于官方 `fid.py`）对同一批 50k 图片重算 FID，与官方实现对照，检验结果是否依赖特定实现 | 曲慧怡 |
+| `our_changes/fid_from_stats.py` | 用 Inception 统计量（`mu`/`sigma` 的 `.npz`）复算 FID，只依赖 numpy 与 scipy，不需要 GPU 与图片，供 E13 的 CPU 复核使用；与官方 `fid.py` 在同一批样本上相差 0.0011 | 曲慧怡 |
+| `our_changes/make_samples_fig.py` | 从 E1/E2 真实 50k 输出取固定 seeds 0–7 各 8 张，生成 `figures/samples.png`（2×8 对比）、`figures/samples_baseline.png`、`figures/samples_pas.png`（Pillow，中文用微软雅黑） | 游政航 |
 | `scripts/summarize.py` | 读日志 → CSV → 表 | 张建宇 |
 | `scripts/plot_nfe.py` | 画 NFE–FID 曲线 | 张建宇 |
 | `scripts/plot_samples.py` | 拼采样图 | 汪汝灵洁 |

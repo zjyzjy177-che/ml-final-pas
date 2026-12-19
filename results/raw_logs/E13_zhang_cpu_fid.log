@@ -1,0 +1,7 @@
+=== E9 PCA_num=2 stats ===
+FID = 5.42420
+mu dim = 2048, sigma = (2048, 2048)
+
+=== E11 PCA_num=4 stats ===
+FID = 4.35079
+mu dim = 2048, sigma = (2048, 2048)

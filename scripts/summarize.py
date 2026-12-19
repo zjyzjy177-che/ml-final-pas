@@ -25,12 +25,9 @@ END_RE = re.compile(r"end\s+(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2})")
 
 def guess_id(filename: str) -> str:
     base = os.path.basename(filename)
-    if "E1" in base:
-        return "E1"
-    if "E2b" in base:
-        return "E2b"
-    if "E2" in base:
-        return "E2"
+    m = re.search(r"(E\d+b?)(?=[_\-.])", base)
+    if m:
+        return m.group(1)
     if "10k" in base:
         return "Q1"
     return os.path.splitext(base)[0]

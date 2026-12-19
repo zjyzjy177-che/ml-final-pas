@@ -3,25 +3,25 @@
 | 项目 | 内容 |
 |---|---|
 | 姓名 / 学号 / 组号 | 汪汝灵洁 / 24281020 / 第 __ 组 |
-| 分工角色 | GPU3 扩展实验（第二 seed / iPNDM）+ 可视化 + PPT + 复现日志 |
+| 分工角色 | GPU3 扩展实验（第二 seed / iPNDM）+ 可视化 + 讲稿素材与日志 |
 
 ## 我承担的分工任务
 
 - 在 RTX 4060 8GB 上配置 WSL2 + CUDA + PAS 环境（GPU3），并预置 checkpoint 与 FID 统计文件。
-- 跑 PAS NFE=10 第二 seed（E2b），量化 FID 的采样方差。
-- 跑扩展实验 iPNDM baseline 与 iPNDM + PAS（E7/E8，NFE=10，50k）。
-- 做采样图对照面板、方法流程图，出图注与报告图表说明。
-- 制作 13 页 PPT 的逐页内容与讲稿，负责第 9、12 页并统一排版规范；汇总复现日志（附录 C）。
+- 跑 PAS NFE=10 第二组 50k（E2b），量化 FID 的采样方差。
+- 跑 iPNDM / iPNDM+PAS（E7/E8），验证 PAS 可套到另一个 solver。
+- 做采样图对照面板、方法流程图、图注与 NFE–FID 曲线排版素材。
+- 提供 PPT 图/图注/讲稿素材，负责第 9、12 页逐页内容与讲稿；最终 PPT 由张建宇制作。
+- 汇总复现日志（附录 C）并维护个人部分。
 
 ## 实际完成工作详述
 
-- 配置 GPU3 的 WSL2（Ubuntu 26.04）+ CUDA 12.4 + PyTorch 2.3.1+cu121 环境，`torch.cuda.is_available()=True`；预置官方 checkpoint（212.8 MB）与 `cifar10-32x32.npz`（32 MB），绕开首次自动下载后 `check_file_by_key` 返回 `None` 的报错；commit：`9fbcfec`、`edeac3c`。
-- 完成第二 seed PAS NFE=10（E2b，seeds 50000–99999）：FID = **4.41942**；与 E2（4.34921）相差 **0.070**，用于说明“与原文差 0.02 属于采样噪声”；日志 `results/raw_logs/E2b_wang_pas_50k_seed2.log`；commit：`a095285`。
-- 完成 iPNDM baseline（E7）：FID = **3.69289**（原文 3.69）；commit：`3a45a9a`。
-- 完成 iPNDM + PAS（E8）：FID = **2.82699**（原文 2.84）；只需修正时间点 6、8（DDIM 为 4、6、8）；日志 `results/raw_logs/E8_wang_ipndm_pas_50k.log`；commit：`55bb0eb`。
-- 完成 `figures/samples_ipndm_vs_pas.png`（同 seed 上下配对 + 归一化修正量行）、`figures/pas_pipeline.png`（六步流程图）、`figures/图注.md`（三张图正式图注 + 逐像素统计 + 数字与日志对照）；生成脚本 `03_代码/our_changes/make_figs_wang.py`；commit：`69f4682`、`c57e200`。
-- 完成 PPT 逐页内容与讲稿：第 9、12 页全文（自己讲的两页），并补齐第 4/8/11/13 页的图与数字；commit：`c57e200`。
-- 汇总复现日志：附录 C 中 12/16 一行、12/17 四行（环境与 10k 检查、E2b、E7、E8、可视化与 PPT），均含日期、用时、问题与解决；commit：`a095285`、`3a45a9a`、`55bb0eb`、`69f4682`、`c57e200`。
+- 【已完成】配置 GPU3 的 WSL2（Ubuntu 26.04）+ CUDA 12.4 + PyTorch 2.3.1+cu121，`torch.cuda.is_available()=True`；预置官方 checkpoint（212.8 MB）与 `cifar10-32x32.npz`（32 MB），绕开首次自动下载后 `check_file_by_key` 返回 `None` 的报错；`logs/day1_wang.md`、`logs/day2_wang.md`；commit `9fbcfec`、`edeac3c`。
+- 【已完成】E2b 第二组 50k（seeds 50000–99999），FID **4.42**（原始 4.41942）；与 E2（4.34921）差 **0.070**，用于说明“与原文差 0.02 属采样噪声”；`results/raw_logs/E2b_wang_pas_50k_seed2.log`；commit `a095285`。
+- 【已完成】E7 iPNDM **3.69**（原始 3.69289，原文 3.69）、E8 iPNDM+PAS **2.83**（原始 2.82699，原文 2.84）；E8 只需修正时间点 6、8（DDIM 为 4、6、8），并复用 Heun-100 teacher 轨迹省 41 分钟；commit `3a45a9a`、`55bb0eb`。
+- 【已完成】`figures/samples_ipndm_vs_pas.png`（同 seed 上下配对 + 归一化修正量行）、`figures/pas_pipeline.png`（六步流程图）、`figures/图注.md`（三张图正式图注 + 逐像素统计 + 数字与日志对照）、生成脚本 `03_代码/our_changes/make_figs_wang.py`；commit `69f4682`、`c57e200`。
+- 【已完成】提供 PPT 第 4/8/9/11/12/13 页图/数字/讲稿素材；第 9、12 页讲稿按 4 字/秒掐表压缩（105 字 / 132 字），另出答辩卡 `06_PPT与汇报/汪汝灵洁_第9-12页_答辩卡.md`；commit `c57e200`、`406e75c`、`12466eb`。
+- 【已完成】汇总复现日志：附录 C 中 12/16 一行、12/17 五行、12/18 一行，均含日期、用时、问题与解决。
 
 ## 遇到的问题与解决过程
 

@@ -42,6 +42,28 @@
 - 同一台 4060 上 10k 快速检查是 17.61，说明采样数对 FID 影响非常明显。
 - E12 的结论只写“Mac 能跑通、采样正常、FID 在同一有限样本口径下可用”，**不声称复现了 15.69**。
 
+## 3.5 E13 CPU FID 复核（2026-12-18，已完成）
+
+用曲慧怡导出的两份官方 detector 统计量（E9 = PCA_num=2，E11 = PCA_num=4；各 50k 样本），在 Mac 上只用 numpy/scipy 重算 Frechet 距离：
+
+```bash
+python3 03_代码/our_changes/fid_from_stats.py \
+  --stats 04_实验与日志/E13_stats/E9_PCA2_official_inception_stats.npz \
+  --ref 03_代码/pas-official/stats/cifar10-32x32.npz
+python3 03_代码/our_changes/fid_from_stats.py \
+  --stats 04_实验与日志/E13_stats/E11_PCA4_official_inception_stats.npz \
+  --ref 03_代码/pas-official/stats/cifar10-32x32.npz
+```
+
+| 统计量 | 复算 FID | 官方 `fid.py` | 差异 |
+|---|---|---|---|
+| E9（PCA_num=2） | **5.42420** | 5.42531 | 0.0011 |
+| E11（PCA_num=4） | **4.35079** | 4.3516 | 0.0008 |
+
+- 日志：`results/raw_logs/E13_zhang_cpu_fid.log`
+- 说明：scipy 1.18 移除了 `sqrtm(..., disp=False)` 旧接口，已在 `fid_from_stats.py` 做 try/except 兼容（旧/新 scipy 都能跑）。
+- 结论：FID 公式与统计量链路正常，E9/E11 与官方差 ≤0.0011。
+
 ## 4. 结论
 
 - Mac M4 上可以加载官方 CIFAR-10 checkpoint 并用 MPS 采样；1k 张 3 分 17 秒。
