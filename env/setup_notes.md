@@ -9,9 +9,9 @@
 |---|---|---|---|---|---|
 | 张建宇 | MacBook Air M4，24GB | Apple M4（MPS） | macOS / conda | 2.13.0，MPS=True | 可用 |
 | 曲慧怡 | HP 暗影精灵 10 | RTX 4060 Laptop 8GB | Windows 11 + WSL2（Ubuntu，Python 3.9.25） | 2.3.1+cu121，CUDA=True，sm_89 | 可用（2026-12-16） |
-| 游政航 | i7-13650HX，24GB | RTX 4060 Laptop 8GB | Windows 11 + WSL2 | 【待填】 | 待装 |
-| 高旻昊 | 华硕天选 5 Pro | RTX 4060 Laptop 8GB | Windows 11 + WSL2（内存 8GB 限制） | 【待填】 | 待装 |
-| 汪汝灵洁 | 荣耀 MagicBook Pro 16 | RTX 4060 Laptop 8GB | Windows 11 + WSL2 | 【待填】 | 待装 |
+| 游政航 | i7-13650HX，24GB | RTX 4060 Laptop 8GB | Windows 11 + WSL2 Ubuntu 22.04 | 2.3.1+cu121，CUDA=True | 可用 |
+| 高旻昊 | 华硕天选 5 Pro | RTX 4060 Laptop 8GB | Windows 11 + WSL2（内存 8GB 限制） | 2.5.1+cu121，CUDA=True | 可用 |
+| 汪汝灵洁 | 荣耀 MagicBook Pro 16 | RTX 4060 Laptop 8GB | Windows 11 + WSL2 Ubuntu 26.04 | 2.3.1+cu121，CUDA=True | 可用 |
 
 ## 2. 统一环境（Windows / WSL2，GPU 机器）
 
@@ -64,10 +64,10 @@ bash env/setup_wsl_pas.sh
 | 项目 | 值 |
 |---|---|
 | 官方仓库 | <https://github.com/onefly123/PAS> |
-| 我们用的 commit | 【待填：`git rev-parse HEAD`】 |
+| 我们用的 commit | `ea6951bf815e30852d564e40399bb60d9b3a2ee3` |
 | CIFAR-10 checkpoint | 代码自动下载（EDM CIFAR-10） |
 | FID stats | `stats/cifar10-32x32.npz` |
-| Python / PyTorch / CUDA | 【待填】 |
+| Python / PyTorch / CUDA | Python 3.9.x；torch 2.3.1+cu121（主）/2.5.1+cu121（高旻昊）；CUDA 12.1 runtime |
 
 ## 4. 复现协议（所有实验必须记录）
 

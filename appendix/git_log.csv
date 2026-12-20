@@ -1,0 +1,71 @@
+0ed6b1c,张建宇,2026-12-18,merge(qu): E13 handoff notes and CDN link
+4e748b1,张建宇,2026-12-18,feat(zhang): generate 14-page BJTU-red PPT from template
+f1ba969,张建宇,2026-12-18,docs(zhang): add Day3 task list and notify wang of PPT handover
+5c800ed,张建宇,2026-12-18,docs(zhang): PPT ownership to leader, fill report/env/appendix placeholders
+8abad7c,曲慧怡,2026-12-18,docs(qu): E13 统计量标注为备用方案，非分工要求
+0e08605,曲慧怡,2026-12-18,docs(qu): E13 交接说明补下载链接与上传状态
+f4de328,张建宇,2026-12-18,feat(zhang): merge Day 2-3 branches, fill NFE/PCA report and regenerate summary/nfe plot
+c642b25,张建宇,2026-12-18,merge(wang): Day 2 E2b, iPNDM E7/E8, figures and PPT
+999561d,张建宇,2026-12-18,merge(gao): Day 2 NFE curve E3-E6
+3c5c151,张建宇,2026-12-18,merge(you): Day 2 sample figures, difference analysis and config review
+d80fc27,张建宇,2026-12-18,merge(qu): Day 2-3 PCA ablation E9-E11, FID check and E13 handoff
+de08597,曲慧怡,2026-12-18,docs(qu): 新增 E13 交接说明，标注待发送状态与校验值
+13f65cb,曲慧怡,2026-12-18,docs(qu): 回填 E10 的 commit 号
+d9f1b81,曲慧怡,2026-12-18,feat(qu): 补跑 E10 PCA_num=3（FID 5.09282），三档维数消融结论按实测改写
+406e75c,汪汝灵洁,2026-12-18,docs(wang): fill env table and tick Day2 checklist
+c57e200,汪汝灵洁,2026-12-18,feat(wang): fill PPT pages 9/12, report figure captions and figure notes
+69f4682,汪汝灵洁,2026-12-17,feat(wang): add sample comparison panel and PAS pipeline figure
+f247063,汪汝灵洁,2026-12-17,docs(wang): fill E7/E8 commit hashes
+55bb0eb,汪汝灵洁,2026-12-17,feat(wang): add E8 iPNDM+PAS 50k result (FID 2.83, paper 2.84)
+3a45a9a,汪汝灵洁,2026-12-17,feat(wang): add E7 iPNDM baseline 50k result (FID 3.69, paper 3.69)
+2bb9d44,高旻昊,2026-12-17,docs(gao): fill E5 commit hash
+6c39654,高旻昊,2026-12-17,feat(gao): record E5 NFE=20 baseline 50k (FID 6.06)
+4c59426,汪汝灵洁,2026-12-17,docs(wang): fill E2b commit hash
+a095285,汪汝灵洁,2026-12-17,feat(wang): add E2b second-seed PAS 50k result (FID 4.42) and day2 scripts
+dc19123,高旻昊,2026-12-17,docs(gao): fill E6 commit hash
+2cfb566,高旻昊,2026-12-17,feat(gao): record E6 NFE=20 PAS 50k (FID 2.64)
+5f2df70,高旻昊,2026-12-17,docs(gao): fill E4 commit hash
+2905e03,高旻昊,2026-12-17,feat(gao): record E4 NFE=5 PAS 50k (FID 17.26)
+d147755,高旻昊,2026-12-17,docs(gao): remove machine loan notes from day2 log
+e9d338d,高旻昊,2026-12-17,docs(gao): fill day2 commit hash
+ee015ae,高旻昊,2026-12-17,feat(gao): add run_nfe_gao.sh and record E3 NFE=5 baseline 50k (FID 49.65)
+0cca1e8,游政航,2026-12-17,docs(you): add E1/E2 difference analysis and figure 2 caption draft
+e6d1a7c,游政航,2026-12-17,docs(you): backfill day2 commit hash
+6e3d115,游政航,2026-12-17,feat(you): add baseline/PAS sample figures and NFE-iPNDM config review
+eefa6c3,曲慧怡,2026-12-17,feat(qu): 加 fid_from_stats.py，统计量复算 FID 5.42420 与官方 5.42531 相差 0.0011
+84cd21a,曲慧怡,2026-12-17,docs(qu): 回填 E11 的 commit 号
+655d81e,曲慧怡,2026-12-17,feat(qu): 跑通 E11 PCA_num=4（FID 4.3516），补齐 6.2 节消融结论与重复性证据
+e18db66,曲慧怡,2026-12-17,docs(qu): 记录 E11 首次启动被 WSL 回收与 autocrlf 两个坑
+01459d1,曲慧怡,2026-12-17,chore(qu): 加 .gitattributes 统一 LF，并把 E9 的登记行回填 commit 号
+e4ec1a0,曲慧怡,2026-12-17,feat(qu): 跑通 E9 PCA_num=2 消融（FID 5.42531）并补齐报告 2-4/6.2 节与 FID 复核记录
+54d810f,张建宇,2026-12-17,fix(zhang): mac_check idempotent patch and ignore generated mac copy
+6c57497,张建宇,2026-12-17,feat(zhang): record E12 Mac baseline 1k sampling and FID 44.91
+a20fc42,张建宇,2026-12-17,feat(zhang): Day 2 merge branches, summary/mac scripts and E1/E2 report
+15f2758,张建宇,2026-12-17,merge(wang): Day 1 WSL2 env, experiment notes and PPT draft
+400b3de,张建宇,2026-12-17,merge(gao): Day 1 WSL2 env notes
+00f544e,张建宇,2026-12-17,merge(you): Day 1-2 env, E1 baseline 15.68 and E2 PAS 4.35
+97455bd,张建宇,2026-12-17,merge(qu): Day 1-2 env, method notes and setup script
+983d5cc,游政航,2026-12-16,docs(you): backfill E2 commit hash
+c205905,游政航,2026-12-16,feat(you): record E2 PAS 50k FID 4.35
+edeac3c,汪汝灵洁,2026-12-16,docs(wang): add day1 repro log entry
+9fbcfec,汪汝灵洁,2026-12-16,feat(wang): add WSL2 env notes and experiment setup
+52b296f,游政航,2026-12-16,docs(you): backfill E1 commit hash
+068f76a,游政航,2026-12-16,feat(you): record E1 baseline 50k FID 15.68
+fc5608c,曲慧怡,2026-12-16,feat(qu): pin env requirements and add wsl setup script
+971b720,曲慧怡,2026-12-16,feat(qu): add WSL2 env notes and method notes
+20b135b,游政航,2026-12-16,feat(you): add RUN_STAGE switch to run E1 baseline and E2 PAS separately
+3dd7070,游政航,2026-12-16,docs(you): backfill 10k quick check commit hash
+e8093dc,游政航,2026-12-16,feat(you): record 10k baseline quick check results (FID 17.61)
+f13bb05,高旻昊,2026-12-16,docs(gao): fill day1 commit hash
+71fcc0e,高旻昊,2026-12-16,feat(gao): add WSL2 config and env notes
+7866c0d,游政航,2026-12-16,feat(you): add fixed solvers stub and quick 10k baseline switch
+1f8d60a,游政航,2026-12-16,docs(you): backfill WSL day1 commit hash
+4964382,游政航,2026-12-16,feat(you): record WSL2 pas environment and GPU smoke
+ab3e9d1,游政航,2026-12-16,docs(you): backfill day1 commit hash in log
+692a0d0,游政航,2026-12-16,feat(you): add WSL2 env notes and run script
+9cc48fa,张建宇,2026-12-16,chore(zhang): add env setup notes, day1 log and result/figure folders
+28c53a5,张建宇,2026-12-16,docs(zhang): update to 4 GPUs and leader Mac-check role
+256fc63,CHEAAA～🍒,2026-12-16,Update team number in README.md
+3f38b5e,张建宇,2026-12-16,docs(zhang): add repository URL
+23a50ec,张建宇,2026-12-16,chore(zhang): init project structure and templates
+3fd38b1,CHEAAA～🍒,2026-12-16,Initial commit
