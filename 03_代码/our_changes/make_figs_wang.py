@@ -12,14 +12,28 @@ os.makedirs(FIG, exist_ok=True)
 
 E7 = "e7-cifar10-ipndm-heun-10-yes-no-0.0001-0.0001-100-0-4999-4-polynomial-0.01-L1-3"
 E8 = "e8-cifar10-ipndm-heun-10-yes-yes-0.0001-0.0001-100-0-4999-4-polynomial-0.01-L1-3"
-FONT = "/mnt/c/Windows/Fonts/msyh.ttc"
+FONT_CANDIDATES = [
+    "/mnt/c/Windows/Fonts/msyh.ttc",
+    "/System/Library/Fonts/Hiragino Sans GB.ttc",
+    "/System/Library/Fonts/STHeiti Medium.ttc",
+    "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
+]
 
 
 def font(size, bold=False):
-    try:
-        return ImageFont.truetype(FONT, size, index=1 if bold else 0)
-    except Exception:
-        return ImageFont.truetype(FONT, size)
+    for path in FONT_CANDIDATES:
+        if not os.path.exists(path):
+            continue
+        for index in ([1, 0] if bold else [0]):
+            try:
+                return ImageFont.truetype(path, size, index=index)
+            except Exception:
+                continue
+        try:
+            return ImageFont.truetype(path, size)
+        except Exception:
+            continue
+    return ImageFont.load_default()
 
 
 def sample_path(root, idx):
@@ -129,12 +143,12 @@ def make_flow(name="pas_pipeline.png"):
          "固定 checkpoint edm-cifar10-32x32-uncond-vp.pkl（212.8 MB），全程不训练模型。"),
         ((40, 70, 170), "② Teacher 轨迹（Heun，100 步 × 5000 条）",
          "高精度求解器给出的参考轨迹，作为离散化误差的“真值”；产物 705 MB，按 数据集-NFE-方法-种子 落盘。"),
-        ((190, 60, 60), "③ 误差诊断：逐步 2-Wasserstein 距离",
-         "比较学生采样器每一步的边缘分布与 teacher，挑出误差最大的时间点（DDIM：4/6/8）。"),
-        ((120, 60, 190), "④ PCA 取主成分（k=4）",
-         "在干净图像空间求 4 维基，把修正限制在“像 CIFAR 图像”的子空间内，避免搜索跑飞。"),
-        ((170, 95, 40), "⑤ 逐时间点搜索修正坐标",
-         "以 diagnostic 损失为目标优化该时间点的 4 维坐标（L1，λ=0.01，早停）；iPNDM 只需修正 6、8。"),
+        ((190, 60, 60), "③ 自适应搜索：逐时间点试修 + 阈值判定",
+         "对每个时间点试修方向，比较不修与修正后的 L1 loss；改善超过阈值 τ=1e-4 才保留该点（DDIM 筛出 4/6/8，iPNDM 6/8）。"),
+        ((120, 60, 190), "④ PCA 取方向基（k=4）",
+         "对当前及历史输出方向 d 做 PCA（首基为当前归一化方向，再 Schmidt 正交化），得到低维正交基 U。"),
+        ((170, 95, 40), "⑤ 搜索修正坐标（L1，Adam lr=1e-2，early stop）",
+         "在通过判定的时间点优化 4 维坐标：L1 loss（学生一步后 vs teacher 对应状态），τ=1e-4。"),
         ((40, 115, 95), "⑥ 注入修正后采样 → 算 FID",
          "50k 张 32×32 PNG；官方 fid.py + cifar10-32x32.npz，与原文同口径。"),
     ]
@@ -170,7 +184,7 @@ def make_flow(name="pas_pipeline.png"):
     d.text((rx + 24, ry + 416), "换一组 seed 波动 0.07 ＞ 与原文差 0.02", font=font(20), fill=(90, 90, 90))
 
     d.text((pad, canvas_h - 66),
-           "注：①② 只需做一次；③④ 只依赖采样器与 teacher，不必重训；⑤⑥ 是每个实验唯一必须重跑的部分。",
+           "注：①② 同一数据集/NFE 只需做一次；③④⑤ 是自适应搜索阶段，每个实验配置重跑；⑥ 为 50k 采样 + FID。",
            font=font(21), fill=(95, 95, 95))
     out = os.path.join(FIG, name)
     canvas.save(out)
