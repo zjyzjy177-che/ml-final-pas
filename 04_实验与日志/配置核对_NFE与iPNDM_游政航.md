@@ -3,7 +3,7 @@
 > 核对人：游政航（Coder 协助）；核对日期：2026-12-17。
 > 依据：`main@54d810f` 的 `08_过程材料/Day2任务清单.md`、`AGENTS.md`、`03_代码/our_changes/run_cifar10.sh`、官方 `03_代码/pas-official/run.sh` 与入口脚本（HEAD `ea6951b`）、`results/nfe.csv`、`logs/day1_gao.md`、`logs/day1_wang.md`、`logs/day2_wang.md`、`env/requirements-pas-py39-cu121.txt`。
 >
-> **现状说明（12/17）**：fetch 后 `origin/feat/gao-extension`、`origin/feat/wang-visual` 相对 main 没有新的 E3–E8 配置提交（仍只有 Day1 的环境/日志提交），所以无法逐行核对他们的脚本；下面是按任务清单与官方代码做的逐项检查、结论和可直接使用的命令/补丁。没有改任何人的分支。
+> **现状说明（12/17 初版，已被 12/20 核对结论取代）**：当时两人的分支尚未包含 E3–E8 配置提交，下面是按任务清单与官方代码做的逐项检查、结论和可直接使用的命令/补丁。没有改任何人的分支。
 >
 > **核对结论（12/20，`origin/main@b8d4369`）**：两人的脚本与原始日志均已并入 main，已逐行复核并与实测日志对照，与本文档口径一致，无需要改脚本的出入。要点：高旻昊 `run_nfe_gao.sh` 的 NFE=5/20 由 `NFE_SEL` 选择、正式 seeds=0-49999（`RUN_STAGE=baseline|pas|both`，日志确认 E3/E4 NFE=5、E5/E6 NFE=20，E4/E6 的 `tea_seeds=0-4999`）；汪汝灵洁 `run_cifar10_wang.sh` 的 E7/E8 为 `SOLVER=ipndm ORDER=3`（`--max_order=3` 传给 `search_by_pca.py` 和 `sample_by_pca.py`），**E2b 用 seeds 50000-99999，E7/E8 用 seeds 0-49999**（与 E1/E2 同区间），E8 复用 `out/traj/cifar10-10-heun-100-0-4999/`（日志 `tea_traj already exists`，与 E2/E2b 同一 teacher）。逐项对照见文末第五节。以下一至四节保留为当时的核对记录。
 >
