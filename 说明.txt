@@ -2,32 +2,29 @@
 ========================
 
 解压后请进入根目录：第6组_PAS_张建宇等/
+本组仓库（已设为 public，供老师查验）：https://github.com/zjyzjy177-che/ml-final-pas
 
-一、主要材料位置
-1. 最终报告：报告/PAS_最终报告_第6组.pdf（可编辑 Word 版同目录 .docx）
-2. 汇报 PPT：PPT与汇报/PAS_汇报.pdf、第六组-PAS汇报.pptx
-3. 复现代码：代码/README.md（运行说明）；代码/our_changes/（本组修改脚本）；代码/pas-official/（官方代码核心源码，已去除大文件）
-4. 环境配置：env/setup_notes.md、env/environment.yml、env/requirements-pas-py39-cu121.txt
-5. 实验记录：实验与日志/实验结果汇总表.md、实验与日志/附录C_复现日志_模板.md、results/raw_logs/（E1–E13 原始日志）、logs/
-6. 分工表（已签署）：分工与贡献/签署材料/附录A_小组分工表_第6组_已签署.pdf
-7. 个人贡献声明（已签署，5 份）：分工与贡献/签署材料/附录B_个人贡献声明_*_已签署.pdf
-8. git 记录：分工与贡献/git记录说明.md、appendix/git_log.csv、appendix/git_shortlog.txt、appendix/git_<成员>.txt
+本文件夹按老师提交材料清单分为 8 个文件夹：
+1. 最终报告/：PAS_最终报告_第6组.pdf（同目录含可编辑 .docx 与 figures/ 报告用图）
+2. 汇报PPT/：PAS_汇报.pdf、第六组-PAS汇报.pptx
+3. 复现代码/：README.md（运行说明）、our_changes/（本组修改脚本）、mac_check/、pas-official/（官方代码核心源码，已去除 .git、数据、权重与缓存等大文件）、scripts/（汇总与画图脚本）
+4. 环境配置与运行说明/：setup_notes.md、environment.yml、requirements-pas-py39-cu121.txt、setup_wsl_pas.sh、wslconfig_gao.txt
+5. 复现日志_实验记录/：实验结果汇总表.md、附录C_复现日志.docx、results/（nfe.csv、summary.csv、raw_logs/ 原始日志）、logs/（个人工作日志、Mac 复核日志）
+6. 分工表/：附录A_小组分工表_第6组_已签署.pdf（已签署扫描件）
+7. 个人贡献声明/：附录B_个人贡献声明_（5 位成员）_已签署.pdf（已签署扫描件，共 5 份）
+8. 代码git记录/：git_log.csv、git_shortlog.txt、git_<成员>.txt、仓库信息.txt、README.md
 
-二、报告中的路径对应关系
-报告/图表中提到的相对路径均可在本压缩包根目录按同名路径找到：
-- figures/...            → 方法流程图、论文原图、采样图、NFE 曲线、图注
-- results/raw_logs/...   → E1–E13 原始日志；results/nfe.csv、summary.csv
-- logs/...               → Mac 复核日志、个人工作日志
-- scripts/...            → summarize.py、plot_nfe.py 等
-- 代码/...            → 代码与运行说明
-- 实验与日志/...      → 结果表、复现日志、差异分析
-- env/...                → 环境配置
-- 分工与贡献/签署材料/ → 已签署的分工表与个人贡献声明扫描件
-- appendix/...           → git 完整日志与按成员日志
-（报告里提到的 figures/xxx 等图片已内嵌在报告 PDF 中；源码/日志按上述路径查找。）
+报告中的路径对应关系（本包内均按下列位置找到）：
+- 最终报告/figures/...        → 方法流程图、论文原图、采样图、NFE 曲线、图注
+- 复现代码/...                 → 代码与 README；scripts/ 下为画图/汇总脚本
+- 复现日志_实验记录/results/... → E1–E13 原始日志、nfe.csv、summary.csv
+- 复现日志_实验记录/logs/...    → Mac 复核日志、个人日志
+- 复现日志_实验记录/附录C_复现日志.docx、实验结果汇总表.md
+- 环境配置与运行说明/...       → env 配置与依赖
+- 分工表/、个人贡献声明/      → 已签署扫描件
+- 代码git记录/...              → git 完整日志与按成员日志
 
-三、说明
-- 本组仓库（已设为 public，供老师查验）：https://github.com/zjyzjy177-che/ml-final-pas
-- 签署类附录只放入已签署 PDF 扫描件，位于 分工与贡献/签署材料/。
-- 未打包：00_作业要求（老师原始材料）、论文原文 PDF、原始 EDM checkpoint（约 213 MB）、FID 统计量 cifar10-32x32.npz（约 32 MB）、E9/E11 统计量 .npz、数据集（版权/体积原因）；获取方式见 代码/README.md 与报告附录 D。
+说明：
+- 签署类附录只放入已签署 PDF 扫描件（分工表/、个人贡献声明/）；未签署模板不在压缩包内。
+- 未打包：00_作业要求（老师原始材料）、论文原文 PDF、原始 EDM checkpoint（约 213 MB）、FID 统计量 cifar10-32x32.npz（约 32 MB）、E9/E11 统计量 .npz、数据集（版权/体积原因）；获取方式见 复现代码/README.md 与报告附录 D。
 - 官方代码仓库：https://github.com/onefly123/PAS（commit ea6951b815e30852d564e40399bb60d9b3a2ee3）。
