@@ -73,7 +73,7 @@ git log --author="游政航" --oneline > appendix/git_you.txt
 
 > 复核命令：`git log --format='%an' HEAD | sort | uniq -c`；`git shortlog -sne HEAD`；`git log --author="姓名" --oneline`。
 > 记录导出见 `appendix/`：`git_log.csv`、`git_shortlog.txt`、`git_zhang.txt`、`git_qu.txt`、`git_you.txt`、`git_gao.txt`、`git_wang.txt`。
-> 仓库：<https://github.com/zjyzjy177-che/ml-final-pas>（private）。统计不含随后提交的 git 记录更新 commit 本身。
+> 仓库：<https://github.com/zjyzjy177-che/ml-final-pas>（public，公开供老师查验）。统计不含随后提交的 git 记录更新 commit 本身。
 
 ## 6. 注意
 

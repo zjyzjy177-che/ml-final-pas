@@ -42,3 +42,7 @@ wandb/
 
 # generated mac patch copy
 03_代码/mac_check/
+
+# final submission folder (zip separately)
+07_提交包/第6组_PAS_张建宇等/
+.DS_Store
