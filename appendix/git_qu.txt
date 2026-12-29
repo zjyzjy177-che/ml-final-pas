@@ -1,0 +1,20 @@
+dbb2c75 2026-12-20 docs(qu): 补 AMED/GITS 参考文献条目并在正文标注作者年份
+19a2eed 2026-12-20 docs(qu): 修正 3.4 节段落空行，避免转 docx 时并段
+06c7404 2026-12-20 docs(qu): 标注原文式17为L2与4.1节L1的口径差异，本组按L1复现
+eac278c 2026-12-18 docs(qu): 加 day3 核对日志
+15539b4 2026-12-18 docs(qu): 补齐贡献声明问题/解决，修正方法节 L1 损失公式与日志引用
+ca0c0b0 2026-12-18 Merge remote-tracking branch 'origin/main' into feat/qu-method
+54ffab6 2026-12-18 docs(qu): E13 交接补充 E11 统计量与判定区间
+8abad7c 2026-12-18 docs(qu): E13 统计量标注为备用方案，非分工要求
+0e08605 2026-12-18 docs(qu): E13 交接说明补下载链接与上传状态
+de08597 2026-12-18 docs(qu): 新增 E13 交接说明，标注待发送状态与校验值
+13f65cb 2026-12-18 docs(qu): 回填 E10 的 commit 号
+d9f1b81 2026-12-18 feat(qu): 补跑 E10 PCA_num=3（FID 5.09282），三档维数消融结论按实测改写
+eefa6c3 2026-12-17 feat(qu): 加 fid_from_stats.py，统计量复算 FID 5.42420 与官方 5.42531 相差 0.0011
+84cd21a 2026-12-17 docs(qu): 回填 E11 的 commit 号
+655d81e 2026-12-17 feat(qu): 跑通 E11 PCA_num=4（FID 4.3516），补齐 6.2 节消融结论与重复性证据
+e18db66 2026-12-17 docs(qu): 记录 E11 首次启动被 WSL 回收与 autocrlf 两个坑
+01459d1 2026-12-17 chore(qu): 加 .gitattributes 统一 LF，并把 E9 的登记行回填 commit 号
+e4ec1a0 2026-12-17 feat(qu): 跑通 E9 PCA_num=2 消融（FID 5.42531）并补齐报告 2-4/6.2 节与 FID 复核记录
+fc5608c 2026-12-16 feat(qu): pin env requirements and add wsl setup script
+971b720 2026-12-16 feat(qu): add WSL2 env notes and method notes

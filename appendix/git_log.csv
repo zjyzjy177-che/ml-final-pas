@@ -1,3 +1,39 @@
+fbccf0d,张建宇,2026-12-29,docs(zhang): finalize report, signed materials, metadata and submission docs
+dbc957f,张建宇,2026-12-23,docs(zhang): finalize 14-page PPT v1, 5-min script, signed statements and defense card
+82eae94,张建宇,2026-12-21,Merge remote-tracking branch 'origin/main'
+d97f35c,张建宇,2026-12-21,docs(zhang): add detailed personal contribution statement DOCX in template format
+1d4be74,汪汝灵洁,2026-12-20,docs(wang): backfill commit id in appendix C day3 row
+420b8ed,张建宇,2026-12-20,docs(zhang): mark 14-page PPT/PDF completed in contribution statement
+64d67ef,张建宇,2026-12-20,docs(zhang): fix Wang statement group no. and sync defense card with final PPT
+de805cb,张建宇,2026-12-20,Merge remote-tracking branch 'origin/feat/qu-method'
+8cd1f5b,张建宇,2026-12-20,Merge remote-tracking branch 'origin/feat/wang-visual'
+2e5c2d7,张建宇,2026-12-20,Merge remote-tracking branch 'origin/feat/you-core'
+dcaefbf,张建宇,2026-12-20,docs(zhang): refine division table wording to match actual outputs and regenerate print version
+5acd8f8,张建宇,2026-12-20,docs(zhang): crop cited paper Figs 1-4 for PPT slides 4-6 and document sources
+48643f9,张建宇,2026-12-20,fix(wang/zhang): align PAS pipeline figure and caption with actual adaptive search (no Wasserstein; PCA on direction buffer)
+dbb2c75,曲慧怡,2026-12-20,docs(qu): 补 AMED/GITS 参考文献条目并在正文标注作者年份
+d35a62f,游政航,2026-12-20,docs(you): 12/20 配置核对：去掉过时的无法逐行核对表述，现状说明只指向核对结论
+8a0cffd,游政航,2026-12-20,docs(you): 12/20 逐行核对 main 上高/汪脚本与日志，现状说明改为核对结论
+42b7e59,游政航,2026-12-20,Merge remote-tracking branch 'origin/main' into feat/you-core
+19a2eed,曲慧怡,2026-12-20,docs(qu): 修正 3.4 节段落空行，避免转 docx 时并段
+b8d4369,张建宇,2026-12-20,Merge remote-tracking branch 'origin/main'
+7ca49e5,张建宇,2026-12-20,docs(zhang): add one-page print-ready division table (PDF/DOCX)
+7cd5f2f,张建宇,2026-12-20,Merge remote-tracking branch 'origin/feat/qu-method'
+2fdec92,张建宇,2026-12-20,docs(zhang): fill group no. and signing dates, prefill division table and statements
+06c7404,曲慧怡,2026-12-20,docs(qu): 标注原文式17为L2与4.1节L1的口径差异，本组按L1复现
+4daca8c,汪汝灵洁,2026-12-19,docs(wang): merge origin/main, keep both sides in appendix C and merge contribution statement
+12466eb,汪汝灵洁,2026-12-19,feat(wang): complete contribution statement, trim p9/p12 scripts and add defense card
+b1c02d8,高旻昊,2026-12-18,docs(gao): fill personal contribution and verify NFE results/figure
+5735638,游政航,2026-12-18,docs(you): 12/18 复核 main@205a972 上高/汪脚本配置并补全贡献声明问题与解决
+eac278c,曲慧怡,2026-12-18,docs(qu): 加 day3 核对日志
+15539b4,曲慧怡,2026-12-18,docs(qu): 补齐贡献声明问题/解决，修正方法节 L1 损失公式与日志引用
+ca0c0b0,曲慧怡,2026-12-18,Merge remote-tracking branch 'origin/main' into feat/qu-method
+205a972,张建宇,2026-12-18,docs(zhang): merge Qu's chapter drafts into report, clean placeholders and fill group no.
+a35c71b,张建宇,2026-12-18,docs(zhang): update 7-day plan: experiments done in 3 days, Day4-7 only docs/rehearsal
+2ae0b75,张建宇,2026-12-18,docs(zhang): update Day3 tasks with E13 done and Monday signing plan
+c93d454,张建宇,2026-12-18,feat(zhang): run E13 CPU FID recheck (E9 5.42420 / E11 4.35079) and fill report
+54ffab6,曲慧怡,2026-12-18,docs(qu): E13 交接补充 E11 统计量与判定区间
+f20be85,张建宇,2026-12-18,docs(zhang): clean appendix C stale rows, add leader logs and export git records
 0ed6b1c,张建宇,2026-12-18,merge(qu): E13 handoff notes and CDN link
 4e748b1,张建宇,2026-12-18,feat(zhang): generate 14-page BJTU-red PPT from template
 f1ba969,张建宇,2026-12-18,docs(zhang): add Day3 task list and notify wang of PPT handover

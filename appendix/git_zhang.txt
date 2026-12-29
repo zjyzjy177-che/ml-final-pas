@@ -1,0 +1,41 @@
+fbccf0d 2026-12-29 docs(zhang): finalize report, signed materials, metadata and submission docs
+dbc957f 2026-12-23 docs(zhang): finalize 14-page PPT v1, 5-min script, signed statements and defense card
+82eae94 2026-12-21 Merge remote-tracking branch 'origin/main'
+d97f35c 2026-12-21 docs(zhang): add detailed personal contribution statement DOCX in template format
+420b8ed 2026-12-20 docs(zhang): mark 14-page PPT/PDF completed in contribution statement
+64d67ef 2026-12-20 docs(zhang): fix Wang statement group no. and sync defense card with final PPT
+de805cb 2026-12-20 Merge remote-tracking branch 'origin/feat/qu-method'
+8cd1f5b 2026-12-20 Merge remote-tracking branch 'origin/feat/wang-visual'
+2e5c2d7 2026-12-20 Merge remote-tracking branch 'origin/feat/you-core'
+dcaefbf 2026-12-20 docs(zhang): refine division table wording to match actual outputs and regenerate print version
+5acd8f8 2026-12-20 docs(zhang): crop cited paper Figs 1-4 for PPT slides 4-6 and document sources
+48643f9 2026-12-20 fix(wang/zhang): align PAS pipeline figure and caption with actual adaptive search (no Wasserstein; PCA on direction buffer)
+b8d4369 2026-12-20 Merge remote-tracking branch 'origin/main'
+7ca49e5 2026-12-20 docs(zhang): add one-page print-ready division table (PDF/DOCX)
+7cd5f2f 2026-12-20 Merge remote-tracking branch 'origin/feat/qu-method'
+2fdec92 2026-12-20 docs(zhang): fill group no. and signing dates, prefill division table and statements
+205a972 2026-12-18 docs(zhang): merge Qu's chapter drafts into report, clean placeholders and fill group no.
+a35c71b 2026-12-18 docs(zhang): update 7-day plan: experiments done in 3 days, Day4-7 only docs/rehearsal
+2ae0b75 2026-12-18 docs(zhang): update Day3 tasks with E13 done and Monday signing plan
+c93d454 2026-12-18 feat(zhang): run E13 CPU FID recheck (E9 5.42420 / E11 4.35079) and fill report
+f20be85 2026-12-18 docs(zhang): clean appendix C stale rows, add leader logs and export git records
+0ed6b1c 2026-12-18 merge(qu): E13 handoff notes and CDN link
+4e748b1 2026-12-18 feat(zhang): generate 14-page BJTU-red PPT from template
+f1ba969 2026-12-18 docs(zhang): add Day3 task list and notify wang of PPT handover
+5c800ed 2026-12-18 docs(zhang): PPT ownership to leader, fill report/env/appendix placeholders
+f4de328 2026-12-18 feat(zhang): merge Day 2-3 branches, fill NFE/PCA report and regenerate summary/nfe plot
+c642b25 2026-12-18 merge(wang): Day 2 E2b, iPNDM E7/E8, figures and PPT
+999561d 2026-12-18 merge(gao): Day 2 NFE curve E3-E6
+3c5c151 2026-12-18 merge(you): Day 2 sample figures, difference analysis and config review
+d80fc27 2026-12-18 merge(qu): Day 2-3 PCA ablation E9-E11, FID check and E13 handoff
+54d810f 2026-12-17 fix(zhang): mac_check idempotent patch and ignore generated mac copy
+6c57497 2026-12-17 feat(zhang): record E12 Mac baseline 1k sampling and FID 44.91
+a20fc42 2026-12-17 feat(zhang): Day 2 merge branches, summary/mac scripts and E1/E2 report
+15f2758 2026-12-17 merge(wang): Day 1 WSL2 env, experiment notes and PPT draft
+400b3de 2026-12-17 merge(gao): Day 1 WSL2 env notes
+00f544e 2026-12-17 merge(you): Day 1-2 env, E1 baseline 15.68 and E2 PAS 4.35
+97455bd 2026-12-17 merge(qu): Day 1-2 env, method notes and setup script
+9cc48fa 2026-12-16 chore(zhang): add env setup notes, day1 log and result/figure folders
+28c53a5 2026-12-16 docs(zhang): update to 4 GPUs and leader Mac-check role
+3f38b5e 2026-12-16 docs(zhang): add repository URL
+23a50ec 2026-12-16 chore(zhang): init project structure and templates

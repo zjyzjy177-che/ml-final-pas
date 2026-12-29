@@ -1,0 +1,13 @@
+1d4be74 2026-12-20 docs(wang): backfill commit id in appendix C day3 row
+4daca8c 2026-12-19 docs(wang): merge origin/main, keep both sides in appendix C and merge contribution statement
+12466eb 2026-12-19 feat(wang): complete contribution statement, trim p9/p12 scripts and add defense card
+406e75c 2026-12-18 docs(wang): fill env table and tick Day2 checklist
+c57e200 2026-12-18 feat(wang): fill PPT pages 9/12, report figure captions and figure notes
+69f4682 2026-12-17 feat(wang): add sample comparison panel and PAS pipeline figure
+f247063 2026-12-17 docs(wang): fill E7/E8 commit hashes
+55bb0eb 2026-12-17 feat(wang): add E8 iPNDM+PAS 50k result (FID 2.83, paper 2.84)
+3a45a9a 2026-12-17 feat(wang): add E7 iPNDM baseline 50k result (FID 3.69, paper 3.69)
+4c59426 2026-12-17 docs(wang): fill E2b commit hash
+a095285 2026-12-17 feat(wang): add E2b second-seed PAS 50k result (FID 4.42) and day2 scripts
+edeac3c 2026-12-16 docs(wang): add day1 repro log entry
+9fbcfec 2026-12-16 feat(wang): add WSL2 env notes and experiment setup

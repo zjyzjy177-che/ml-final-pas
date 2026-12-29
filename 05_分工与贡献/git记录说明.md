@@ -49,11 +49,11 @@ git commit -m "feat(you): baseline DDIM NFE=10"
 ```bash
 mkdir -p appendix
 
-# 1) 每人 commit 数
-git shortlog -sne > appendix/git_shortlog.txt
+# 1) 每人 commit 数（加 HEAD，避免等待 stdin）
+git shortlog -sne HEAD > appendix/git_shortlog.txt
 
 # 2) 完整日志（hash/作者/日期/说明）
-git log --pretty=format:"%h,%an,%ad,%s" --date=short > appendix/git_log.csv
+git log --pretty=format:"%h,%an,%ad,%s" --date=short HEAD > appendix/git_log.csv
 
 # 3) 某个人的日志
 git log --author="游政航" --oneline > appendix/git_you.txt
@@ -63,13 +63,17 @@ git log --author="游政航" --oneline > appendix/git_you.txt
 
 ## 5. 核对表
 
-| 成员 | git 姓名 | 主要分支 | commit 数（待填） |
+| 成员 | git 姓名 | 主要分支 | commit 数（截至 2026-12-29，HEAD `fbccf0d`） |
 |---|---|---|---|
-| 张建宇 | 张建宇 | `feat/zhang-summary` | 【待填】 |
-| 曲慧怡 | 曲慧怡 | `feat/qu-method` | 【待填】 |
-| 游政航 | 游政航 | `feat/you-core` | 【待填】 |
-| 高旻昊 | 高旻昊 | `feat/gao-extension` | 【待填】 |
-| 汪汝灵洁 | 汪汝灵洁 | `feat/wang-visual` | 【待填】 |
+| 张建宇 | 张建宇 | `feat/zhang-summary` | 41（另有 2 次 GitHub 网页初始提交作者显示为 `CHEAAA～🍒`，邮箱 24281213@bjtu.edu.cn，按张建宇本人计，合计 43） |
+| 曲慧怡 | 曲慧怡 | `feat/qu-method` | 20 |
+| 游政航 | 游政航 | `feat/you-core` | 19 |
+| 高旻昊 | 高旻昊 | `feat/gao-extension` | 12 |
+| 汪汝灵洁 | 汪汝灵洁 | `feat/wang-visual` | 13 |
+
+> 复核命令：`git log --format='%an' HEAD | sort | uniq -c`；`git shortlog -sne HEAD`；`git log --author="姓名" --oneline`。
+> 记录导出见 `appendix/`：`git_log.csv`、`git_shortlog.txt`、`git_zhang.txt`、`git_qu.txt`、`git_you.txt`、`git_gao.txt`、`git_wang.txt`。
+> 仓库：<https://github.com/zjyzjy177-che/ml-final-pas>（private）。统计不含随后提交的 git 记录更新 commit 本身。
 
 ## 6. 注意
 

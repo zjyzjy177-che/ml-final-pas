@@ -1,0 +1,12 @@
+b1c02d8 2026-12-18 docs(gao): fill personal contribution and verify NFE results/figure
+2bb9d44 2026-12-17 docs(gao): fill E5 commit hash
+6c39654 2026-12-17 feat(gao): record E5 NFE=20 baseline 50k (FID 6.06)
+dc19123 2026-12-17 docs(gao): fill E6 commit hash
+2cfb566 2026-12-17 feat(gao): record E6 NFE=20 PAS 50k (FID 2.64)
+5f2df70 2026-12-17 docs(gao): fill E4 commit hash
+2905e03 2026-12-17 feat(gao): record E4 NFE=5 PAS 50k (FID 17.26)
+d147755 2026-12-17 docs(gao): remove machine loan notes from day2 log
+e9d338d 2026-12-17 docs(gao): fill day2 commit hash
+ee015ae 2026-12-17 feat(gao): add run_nfe_gao.sh and record E3 NFE=5 baseline 50k (FID 49.65)
+f13bb05 2026-12-16 docs(gao): fill day1 commit hash
+71fcc0e 2026-12-16 feat(gao): add WSL2 config and env notes

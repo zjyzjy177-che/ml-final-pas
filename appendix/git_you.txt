@@ -1,0 +1,19 @@
+d35a62f 2026-12-20 docs(you): 12/20 配置核对：去掉过时的无法逐行核对表述，现状说明只指向核对结论
+8a0cffd 2026-12-20 docs(you): 12/20 逐行核对 main 上高/汪脚本与日志，现状说明改为核对结论
+42b7e59 2026-12-20 Merge remote-tracking branch 'origin/main' into feat/you-core
+5735638 2026-12-18 docs(you): 12/18 复核 main@205a972 上高/汪脚本配置并补全贡献声明问题与解决
+0cca1e8 2026-12-17 docs(you): add E1/E2 difference analysis and figure 2 caption draft
+e6d1a7c 2026-12-17 docs(you): backfill day2 commit hash
+6e3d115 2026-12-17 feat(you): add baseline/PAS sample figures and NFE-iPNDM config review
+983d5cc 2026-12-16 docs(you): backfill E2 commit hash
+c205905 2026-12-16 feat(you): record E2 PAS 50k FID 4.35
+52b296f 2026-12-16 docs(you): backfill E1 commit hash
+068f76a 2026-12-16 feat(you): record E1 baseline 50k FID 15.68
+20b135b 2026-12-16 feat(you): add RUN_STAGE switch to run E1 baseline and E2 PAS separately
+3dd7070 2026-12-16 docs(you): backfill 10k quick check commit hash
+e8093dc 2026-12-16 feat(you): record 10k baseline quick check results (FID 17.61)
+7866c0d 2026-12-16 feat(you): add fixed solvers stub and quick 10k baseline switch
+1f8d60a 2026-12-16 docs(you): backfill WSL day1 commit hash
+4964382 2026-12-16 feat(you): record WSL2 pas environment and GPU smoke
+ab3e9d1 2026-12-16 docs(you): backfill day1 commit hash in log
+692a0d0 2026-12-16 feat(you): add WSL2 env notes and run script
